@@ -1,0 +1,1 @@
+export default function Privacy(){return <main><h1>Privacy Notice — Draft</h1><p>EPIC Countertop requests contact and project information to respond to estimate requests. ZIP codes are checked using an external ZIP lookup service. Customer information is stored in a restricted database. This notice requires business review before launch.</p><a href="/">Return home</a></main>}
