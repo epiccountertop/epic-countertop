@@ -1,0 +1,1 @@
+import Estimate from './estimate'; export default function Home(){return <Estimate/>}
