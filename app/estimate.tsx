@@ -100,11 +100,12 @@ export default function Estimate({ project, material, city }: Preset) {
     }
     const abort = new AbortController();
     check(true);
+    setGeo({ zip: "", city: "" });
     setZipError("");
-    fetch("/api/zip?zip=" + zip, { signal: abort.signal })
+    fetch("/api/zip?zip=" + zip, { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(12000)]) })
       .then(async (r) => {
         const d = await r.json();
-        if (!r.ok) throw Error(d.error);
+        if (!r.ok || typeof d.city !== "string" || !d.city.trim()) throw Error(d.error || "ZIP lookup failed. Please try again.");
         if (!abort.signal.aborted) setGeo({ zip, city: d.city });
       })
       .catch((e) => {
@@ -222,9 +223,9 @@ export default function Estimate({ project, material, city }: Preset) {
     <section id="estimate" className="form-card" aria-label="Free estimate">
       <div className="progress-head">
         <strong>Step {step + 1} of 6</strong>
-        <span>{Math.round(((step + 1) * 100) / 6)}% complete</span>
+        <span>{Math.round((step * 100) / 6)}% complete</span>
       </div>
-      <progress aria-label="Estimate progress" max="6" value={step + 1} />
+      <progress aria-label="Estimate progress" max="6" value={step} />
       <div className="form-inner">
         {step > 0 && (
           <button
