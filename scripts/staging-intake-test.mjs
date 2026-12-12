@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+const base = "https://epic-countertop-qgafhdowy-epic-247c.vercel.app";
+assert.equal(process.env.EPIC_TEST_URL, base, "Explicit staging URL required");
+const bypass = process.env.EPIC_PREVIEW_BYPASS;
+const headers = {"Content-Type":"application/json",Origin:base,...(bypass?{"x-vercel-protection-bypass":bypass}:{})};
+const request = (path, options={}) => fetch(base+path,{...options,headers,redirect:"error",signal:AbortSignal.timeout(30000)});
+const zip = await request("/api/zip?zip=32801");
+assert.equal(zip.status,200);
+assert.equal((await zip.json()).city,"Orlando");
+const admin = await request("/api/admin/seo-reviews");
+assert.equal(admin.status,401);
+assert.equal((await admin.json()).error,"Sign in required");
+// Require explicit confirmation of isolation before writing any synthetic lead.
+assert.equal(process.env.EPIC_STAGING_WRITE_CONFIRMED,"yes");
+const id=randomUUID();
+const body={name:"STAGING AUTOMATED TEST",email:id+"@example.invalid",phone:"40755501"+String(Math.floor(Math.random()*100)).padStart(2,"0"),answers:["Kitchen countertops","Quartz","Under 30 sq. ft.","Just exploring"],zip:"32801",consent:true,promo:false,request_id:id,website:"",allowAds:false,attribution:{traffic_source:"Staging test",landing_page:"/free-estimate"}};
+const post=async payload=>{const r=await request("/api/leads",{method:"POST",body:JSON.stringify(payload)});return {status:r.status,data:await r.json()};};
+assert.equal((await post({...body,consent:false})).status,400);
+const first=await post(body);
+assert.equal(first.status,201);
+assert.ok(first.data.lead_code && first.data.event_id);
+const retry=await post(body);
+assert.equal(retry.status,200);
+assert.equal(retry.data.event_id,first.data.event_id);
+assert.equal((await post({...body,request_id:randomUUID()})).status,409);
+console.log("PASS: ZIP, admin protection, consent, receipt, idempotency, duplicate protection. Staging test ID:",first.data.event_id);
