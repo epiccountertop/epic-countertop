@@ -1,3 +1,4 @@
+import { guideImage } from "../../../../lib/guide-image";
 import { pilotContent } from "../../../../lib/seo-pilot";
 import Showroom from "../../../../components/showroom";
 import Link from "next/link";
@@ -43,7 +44,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
-  if (candidate) return { ...meta(candidate.title, draftDescription(candidate), candidate.path), robots: { index: isReleased(candidate), follow: true } };
+  if (candidate) {
+    const tags=meta(pilotContent[p.city+"/"+p.service].title, draftDescription(candidate),candidate.path);
+    return {...tags,openGraph:{...tags.openGraph,images:["/images/"+guideImage(candidate.service)+".webp"]},robots:{index:isReleased(candidate),follow:true}};
+  }
   const { title, path, a, stone } = get(p.city, p.service);
   return meta(title, stone ? a.brief : a.note, path);
 }

@@ -1,3 +1,4 @@
+import { projectQuestions } from "./project-questions";
 // Planning examples only. Postal names come from the site's Florida ZIP directory.
 type Pair = [string,string];
 type Row = [string,string,string,string,string[],Pair|null,string,Pair|null];
@@ -59,33 +60,33 @@ const titles = ["Outdoor Kitchen Countertops","BBQ Island Countertops","Poolside
 const page = (title:string,description:string,intro:string,advice:string,checklist:string,question:string,answer:string)=>({title,description,intro,advice,checklist,question,answer});
 export const phaseTwo:Record<string,ReturnType<typeof page>>={};
 export const groupByPath:Record<string,string>={};
-const plans:Pair[][]=[
-[["How do I compare a straight counter and an L?","Draw the two legs separately and count the corner once. Compare the exposed edges and where each joint will land."],["Should the sink face the seating area?","Compare a cleanup sink against the wall with an island prep sink. Mark the space left for serving once the faucet and drainboard are included."],["What if part of the counter is uncovered?","Mark the roof line and the direction of wind-driven rain on the plan. Check the product rating for the most exposed section."],["Can I add a vertical stone end?","Show the finished floor and the visible side of the base. A return requires its own piece and a layout review at the corner."],["Should the backsplash match the worktop?","Compare a matching strip with the existing wall finish. Check how each option ends at a screen post or window."]],
-[["Can I estimate from the grill width alone?","Use the complete model number and manufacturer’s opening drawing. The advertised cooking width may differ from the required cutout."],["When should I choose a side burner?","Decide before final measurement. The additional opening changes usable prep space and may affect seam placement."],["Can a new grill fit the original base?","Compare the new model’s installation sheet with photos of the existing opening. Have the appliance installer verify the enclosure before ordering stone."],["Does a raised bar change the quote?","Show the raised strip, front edge and any stone riser separately. Include any areas that need finishing on both sides."],["What about access doors below the grill?","Submit a front elevation showing the door frame and trim. Check access with the appliance installer before approving the counter profile."]],
-[["Can a cooler sit below the serving ledge?","Share its outside dimensions and how it opens. Compare a slide-out unit with a fixed undercounter model before finalizing depth."],["Should the bar face the water?","Compare the guest view with the restocking route. Locate the ice bin so the host can reach it without walking through the seating area."],["How should I compare finishes?","Look at a sample in both sun and shade. Check the supplier’s care instructions for splash exposure and the cleaning products used nearby."],["Can the drink station have two heights?","Label the working top and guest ledge independently. Include the connecting face and the finished ends in the quote request."],["What should I measure near a screen enclosure?","Note the posts, door swing and existing base. Mark the path between the pool and the house before choosing the seating side."]],
-[["Can the sample show the entire pattern?","Request a full slab view and a marked cutting plan. Compare the pattern at the longest visible edge and at adjoining pieces."],["How should I compare two estimates?","Match the thickness, finished edges, openings, backsplash and installation scope. Ask which items are priced separately."],["When should I finalize the sink?","Have the model and mounting method ready before the template appointment. Confirm the available space underneath with the cabinet installer."],["Can two rooms share material?","Provide both layouts at once. Offcuts must have the right shape and pattern direction for the smaller top."],["Does a thicker edge need more material?","Compare the actual slab thickness with the proposed finished edge. Ask the fabricator to show any extra pieces in the layout."]],
-[["Who handles removal and disposal?","Request both as named items. Confirm who will disconnect and reconnect appliances and who handles any repairs uncovered during removal."],["Can the existing backsplash stay?","Compare the new finished height with the old tile line and ask when the wall can be inspected. Retention depends on the existing joint."],["When can the replacement be measured?","Confirm whether the old top can remain during measurement. Base repairs or layout changes can require a second visit."],["Can I use my old dimensions?","They are useful for a preliminary quote. Final fabrication should use the confirmed base dimensions and current fixture drawings."],["What should I photograph first?","Start with the whole run and add close-ups of corners, plumbing openings and edges that must stay. Label anything scheduled for removal."]]
-];
-rows.forEach(([city,zip,postal,setting,notes,inside,stone,replace],i)=>{
+export const postalHints:Record<string,string>={};
+rows.forEach(([city,zip,postal,setting,notes,inside,stone,replace])=>{
  const slug=city.toLowerCase().replace(/[^a-z0-9]+/g,"-");
  const location=city+", FL";
- const zipNote="Use the installation ZIP for "+city+". "+zip+" is an example"+(postal!==city?" and may display as "+postal:"")+". Confirm availability for your address.";
+ const zipNote=postal!==city ? "The ZIP lookup lists "+zip+" as "+postal+". If you are planning a project in "+city+", enter the ZIP of the actual installation address even when the postal name differs." : "Our Florida ZIP directory lists "+zip+" for "+city+". Enter the ZIP of the project address, which may be different. We confirm availability for that address.";
+ postalHints[slug]=zipNote;
  function add(service:string,group:number,topic:string,tip:string){
   const key=slug+"/"+service;
   const name=titles[group] || (group===4?"Countertop Replacement":stone==="granite"?"Granite Countertops":"Quartz Countertops");
-  const [q,answer]=plans[group][i%5];
-  const length=60+6*(i%10), depth=[26,32,22,25,25][group]+2*Math.floor(i/10);
-  const example="For example, a "+length+" × "+depth+" inch rectangular "+["prep run","island top","serving ledge","counter","replacement top"][group]+" measures about "+(length*depth/144).toFixed(1)+" sq. ft. before openings. This is a planning example, not a slab order.";
-  const prompts=[
-   "Outdoor layout example: "+setting+". Start with the route from food prep to cleanup.",
-   "For a grill island, consider this layout: "+setting+". Compare appliance space with usable serving space.",
-   "Poolside layout example: "+setting+". Plan how guests will pick up drinks and return cups.",
-   "Planning a "+stone+" surface? Consider this example: "+topic.toLowerCase()+".",
-   "Countertop removal checklist: start with the "+topic+"."
-  ];
-  const checks=["Mark covered and uncovered sections and send the cabinet layout.","Include the grill model, opening diagram and an elevation of the base.","Include the cooler size, stool positions and a photo of the deck.","Bring a finish sample and a drawing with every exposed edge marked.","Label the pieces to remove and photograph any existing damage."];
+  const [q,answer]=projectQuestions[key];
+  const layout=group<3?setting:topic.toLowerCase();
+  const lead=[
+    "Outdoor kitchen layout",
+    "BBQ island layout",
+    "Poolside serving area",
+    "Stone selection",
+    "Removal and replacement"
+  ][group]+" · "+layout;
+  const checklist=[
+   "Sketch the cabinet runs and roof line. Show the route from the kitchen door and mark where the top gets wet.",
+   "Have the grill model, cutout drawing and a front view of the finished base ready for the follow-up.",
+   "Photograph the deck from both sides of the counter. Label the serving side, cooler location and finished deck height.",
+   "Bring a finish sample and a sketch showing the visible edges. Ask for a layout on the selected slab.",
+   "Label what stays and what comes out. Request separate estimates for removal, disposal and the replacement surface."
+  ][group];
   if(phaseTwo[key])throw Error("Duplicate guide: "+key);
-  phaseTwo[key]=page(name+" in "+location,name+" in "+location+". "+tip,prompts[group]+" "+tip,example+" "+checks[group],zipNote,q,answer);
+  phaseTwo[key]=page(name+" in "+location,name+" in "+location+". "+q+" Plan your layout and request a free estimate.",tip,lead,checklist+" "+zipNote,q,answer);
   groupByPath["/florida/"+key]=groups[group];
  }
  notes.forEach((tip,j)=>add(outdoorServices[j],j,setting,tip));

@@ -1,8 +1,14 @@
+import { guideImage } from "../lib/guide-image";
 import { outdoorServices } from "../lib/phase-two";
 import { projects, stones } from "../lib/catalog";
 
 export default function ProjectHero({ path }: { path: string }) {
   const slug = path.split("/").pop() || "";
+  const img=guideImage(slug);
+  if(img==="epic-pool-1280"||img==="epic-grill-1280"){
+    const small=img.replace("1280","640");
+    return <picture className="hero"><img src={"/images/"+img+".webp"} srcSet={"/images/"+small+".webp 640w, /images/"+img+".webp 1280w"} sizes="(max-width: 760px) 100vw, (max-width: 960px) 760px, 1176px" width="1280" height="720" fetchPriority="high" alt={img.includes("pool")?"Design inspiration for a granite serving ledge beside a pool":"Design inspiration for a stone island with a built-in grill"}/></picture>;
+  }
   const project = outdoorServices.includes(slug) ? projects.find(p=>p.image==="outdoor") : projects.find(p =>
     (p.image === "bathroom" || p.image === "outdoor") && slug.includes(p.image)
   );
