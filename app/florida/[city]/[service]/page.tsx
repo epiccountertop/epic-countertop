@@ -5,6 +5,8 @@ import { stones } from "../../../../lib/catalog";
 import { meta, jsonLd } from "../../../../lib/seo";
 import { Editorial, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
+import { seoInventory } from "../../../../lib/seo-engine";
+import { DraftSeoPage, draftDescription } from "../../../../components/draft-seo";
 type Params = { params: Promise<{ city: string; service: string }> };
 function get(city: string, service: string) {
   const a = areas.find((x) => x.slug === city);
@@ -24,7 +26,11 @@ function get(city: string, service: string) {
       ", FL",
   };
 }
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 86400;
+function draft(city: string, service: string) {
+  return seoInventory().find(p => p.city === city && p.service === service && p.status === "draft");
+}
 export function generateStaticParams() {
   return areas.flatMap((a) =>
     areaServices(a).map((service) => ({ city: a.slug, service })),
@@ -32,11 +38,15 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params) {
   const p = await params;
+  const candidate = draft(p.city, p.service);
+  if (candidate) return { ...meta(candidate.title, draftDescription(candidate), candidate.path), robots: { index: false, follow: true } };
   const { title, path, a, stone } = get(p.city, p.service);
   return meta(title, stone ? a.brief : a.note, path);
 }
 export default async function Page({ params }: Params) {
   const p = await params;
+  const candidate = draft(p.city, p.service);
+  if (candidate) return <DraftSeoPage candidate={candidate} />;
   const { a, stone, path, title } = get(p.city, p.service);
   return (
     <Editorial
