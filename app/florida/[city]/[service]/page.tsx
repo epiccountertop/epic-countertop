@@ -1,1 +1,121 @@
-import Estimate from '../../../estimate'; import {notFound} from 'next/navigation'; import type {Metadata} from 'next'; const cities:Record<string,string>={'orlando':'Orlando','kissimmee':'Kissimmee','winter-garden':'Winter Garden','clermont':'Clermont'}; const services:Record<string,string>={'countertops':'Custom Countertops','quartz-countertops':'Quartz Countertops','granite-countertops':'Granite Countertops'}; type Props={params:Promise<{city:string,service:string}>}; export async function generateMetadata({params}:Props):Promise<Metadata>{const {city,service}=await params;if(!cities[city]||!services[service])return {};return {title:services[service]+' in '+cities[city]+', FL | EPIC Countertop',robots:{index:false,follow:false},alternates:{canonical:'/florida/'+city+'/'+service}}} export default async function Page({params}:Props){const {city,service}=await params;if(!cities[city]||!services[service])notFound();return <Estimate city={cities[city]} service={services[service]}/>}
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { areas, areaServices } from "../../../../lib/areas";
+import { stones } from "../../../../lib/catalog";
+import { meta, jsonLd } from "../../../../lib/seo";
+import { Editorial, Faq } from "../../../../components/editorial";
+import Estimate from "../../../estimate";
+type Params = { params: Promise<{ city: string; service: string }> };
+function get(city: string, service: string) {
+  const a = areas.find((x) => x.slug === city);
+  if (!a || !areaServices(a).includes(service)) notFound();
+  const stone =
+    service === "countertops"
+      ? undefined
+      : stones.find((x) => x.name === a.material);
+  return {
+    a,
+    stone,
+    path: "/florida/" + city + "/" + service,
+    title:
+      (stone ? stone.name + " Countertops" : "Custom Countertops") +
+      " in " +
+      a.name +
+      ", FL",
+  };
+}
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return areas.flatMap((a) =>
+    areaServices(a).map((service) => ({ city: a.slug, service })),
+  );
+}
+export async function generateMetadata({ params }: Params) {
+  const p = await params;
+  const { title, path, a, stone } = get(p.city, p.service);
+  return meta(title, stone ? a.brief : a.note, path);
+}
+export default async function Page({ params }: Params) {
+  const p = await params;
+  const { a, stone, path, title } = get(p.city, p.service);
+  return (
+    <Editorial
+      path={path}
+      title={title}
+      parents={[{ label: "Service areas", path: "/service-areas" }]}
+    >
+      <p className="sub">{stone ? a.brief : a.note}</p>
+      <h2>
+        {stone
+          ? "Planning your " + stone.name.toLowerCase() + " layout"
+          : "Measurement, fabrication, and installation"}
+      </h2>
+      <p>
+        {stone
+          ? stone.detail
+          : "We measure the finished cabinets, review the slab layout with you, and coordinate installation. Your ZIP code helps us plan the visit."}
+      </p>
+      <Faq
+        items={
+          stone
+            ? [
+                { q: stone.faq, a: stone.answer },
+                {
+                  q: "What should I prepare for my " + a.name + " estimate?",
+                  a: a.brief,
+                },
+              ]
+            : [
+                { q: a.question, a: a.answer },
+                {
+                  q:
+                    "Which ZIP code should I use for my " +
+                    a.name +
+                    " project?",
+                  a:
+                    "Enter the ZIP code where the stone will be installed. " +
+                    a.zip +
+                    " is one ZIP served here. We check the project location during the estimate.",
+                },
+              ]
+        }
+      />
+      <p className="links">
+        {stone ? (
+          <>
+            <Link href={"/florida/" + a.slug + "/countertops"}>
+              All countertops in {a.name}
+            </Link>
+            <Link href={"/services/" + p.service}>
+              {stone.name} material guide
+            </Link>
+          </>
+        ) : (
+          <Link
+            href={
+              "/florida/" +
+              a.slug +
+              "/" +
+              a.material.toLowerCase() +
+              "-countertops"
+            }
+          >
+            {a.material} countertops in {a.name}
+          </Link>
+        )}
+        <Link href="/for-contractors">Contractor projects</Link>
+      </p>
+      <Estimate city={a.name} material={stone?.name} />
+      {jsonLd({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: title,
+        serviceType: stone
+          ? stone.name + " countertop installation"
+          : "Countertop templating, fabrication, and installation",
+        areaServed: { "@type": "Place", name: a.name + ", Florida" },
+        provider: { "@type": "Organization", name: "EPIC Countertop" },
+      })}
+    </Editorial>
+  );
+}

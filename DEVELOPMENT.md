@@ -1,2 +1,5 @@
-# Development status
-Run npm install and npm run dev. Draft only. No real submissions. Florida ZIP lookup does not confirm actual service coverage. Official logo and hero assets, unique local content, verified coverage, database, CRM, legal copy, analytics and tests remain pending. Crawling is blocked until launch.
+# Development
+
+See [README.md](README.md) for local setup, Supabase migrations, owner onboarding, Vercel deployment, DNS, notifications, and analytics.
+
+The public site lives in app/. Shared content and server-only integrations live in lib/. The CRM UI is in app/admin/ and calls private authenticated routes in app/api/admin/. Use the locked dependencies with npm ci.

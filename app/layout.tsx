@@ -1,1 +1,27 @@
-import './globals.css'; import type {Metadata} from 'next'; export const metadata:Metadata={metadataBase:new URL('https://epiccountertop.com'),title:'EPIC Countertop | Custom Countertops in Florida',description:'Custom countertop measurement, fabrication and installation. Request a free estimate.'}; export default function Layout({children}:{children:React.ReactNode}){return <html lang="en-US"><body>{children}</body></html>}
+import type { Metadata } from "next";
+import "./globals.css";
+import { Tracking } from "../components/tracking";
+import { siteUrl } from "../lib/seo";
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: "EPIC Countertop | Custom Countertops in Florida",
+    template: "%s | EPIC Countertop",
+  },
+  description:
+    "Custom countertop measurement, fabrication, and installation in Florida. Request your free estimate for quartz, granite, marble, or quartzite.",
+  icons: { icon: "/icon.png" },
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-US">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+        <Tracking />
+      </body>
+    </html>
+  );
+}

@@ -1,2 +1,144 @@
-import Estimate from './estimate';
-export default function Home(){return <div className="approved"><nav className="approved-nav"><a href="/" className="wordmark"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M15 43 L39 29 H121 L145 43 L121 58 H39Z" fill="#237180"/><path d="M15 45 L38 60 V100 L15 83Z M122 60 L145 45 V83 L122 100Z M42 60 H118 V100 L105 88 V70 H55 V88 L42 100Z" fill="#064354"/><path d="M60 35 H100 L108 49 H52Z" fill="#064354" stroke="#fcf5e9" strokeWidth="2"/><path d="M80 32 V14 A10 10 0 0 1 100 14 V19" fill="none" stroke="#ae692e" strokeWidth="5" strokeLinecap="round"/></svg>EPIC<small>COUNTERTOP</small></a><details><summary aria-label="Menu">☰</summary><a href="#estimate">Free estimate</a></details></nav><img className="approved-hero" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85" alt="Modern kitchen inspiration"/><section className="approved-copy"><span>FLORIDA COUNTERTOP SPECIALISTS</span><h1>Your Dream Kitchen Starts Here.</h1><p>Beautiful countertops. Expert craftsmanship. Made for your home.</p><a href="#estimate" className="approved-cta">Get My Free Estimate →</a><small>Free Estimate • No Obligation</small><hr/><h2>What are you remodeling?</h2><div className="approved-grid"><a href="#estimate"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt="Kitchen inspiration"/>Kitchen</a><a href="#estimate"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80" alt="Bathroom inspiration"/>Bathroom</a><a href="#estimate"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="Outdoor living inspiration"/>Outdoor Kitchen</a><a href="#estimate"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Custom interior inspiration"/>Other Project</a></div><hr/><h2>From Measurement to Installation</h2><div className="approved-process"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="10" width="26" height="12" rx="2"/><path d="M9 10v6m7-6v4m7-4v6"/></svg>Measure</span><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="m2 10 14-7 14 7-14 7z M2 16l14 7 14-7 M2 22l14 7 14-7"/></svg>Fabricate</span><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 15 16 3 29 15 M7 12v16h18V12 M13 28V18h6v10"/></svg>Install</span></div><hr/><a className="approved-cta" href="#estimate">Start Your Free Estimate →</a><small>Custom Quartz • Granite • Quartzite</small></section><Estimate/></div>}
+import Link from "next/link";
+import { headers } from "next/headers";
+import { Arrow, Footer, Header, ProcessIcon } from "../components/brand";
+import Estimate from "./estimate";
+import { projects, stones } from "../lib/catalog";
+import { jsonLd, siteUrl } from "../lib/seo";
+export const metadata = { alternates: { canonical: "/" } };
+export default async function Home() {
+  const visual = (await headers()).get("x-epic-variant") !== "B";
+  return (
+    <div className="shell">
+      <Header />
+      <main id="main">
+        {visual && (
+          <picture className="hero">
+            <img
+              src="/images/kitchen-1440.webp"
+              srcSet="/images/kitchen-720.webp 720w, /images/kitchen-1440.webp 1440w"
+              sizes="(max-width: 760px) 100vw, 760px"
+              width="1440"
+              height="810"
+              fetchPriority="high"
+              loading="eager"
+              alt="Kitchen design inspiration with a Calacatta-style waterfall island, oak cabinetry, and four woven stools"
+            />
+          </picture>
+        )}
+        <div className="inset">
+          <section className="intro">
+            <p className="eyebrow">Florida countertop specialists</p>
+            <h1>
+              Your Dream Kitchen
+              <br className="mobile-break" /> Starts Here.
+            </h1>
+            <p className="sub">
+              Beautiful countertops. Expert craftsmanship. Made for your home.
+            </p>
+            {visual ? (
+              <>
+                <Link href="/free-estimate" className="cta">
+                  Get My Free Estimate <Arrow />
+                </Link>
+                <p className="micro">Free Estimate • No Obligation</p>
+              </>
+            ) : (
+              <Estimate />
+            )}
+          </section>
+          <section className="division">
+            <h2>What are you remodeling?</h2>
+            <div className="project-grid">
+              {projects.map((p) => (
+                <Link
+                  aria-label={p.label}
+                  className="project"
+                  key={p.value}
+                  href={"/free-estimate?project=" + encodeURIComponent(p.value)}
+                >
+                  <img
+                    src={"/images/project-" + p.image + ".webp"}
+                    width="270"
+                    height="203"
+                    alt={p.alt}
+                    loading="lazy"
+                  />
+                  <span>{p.label}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="division materials">
+            <p className="eyebrow">Custom stone surfaces</p>
+            <h2>Explore Countertop Materials</h2>
+            <div className="stone-grid">
+              {stones.map((s) => (
+                <article className="stone" key={s.name}>
+                  <Link
+                    href={"/services/" + s.name.toLowerCase() + "-countertops"}
+                  >
+                    <img
+                      src={"/images/" + s.name.toLowerCase() + ".webp"}
+                      alt={s.name + " pattern inspiration"}
+                      width="540"
+                      height="360"
+                      loading="lazy"
+                    />
+                    <h3>{s.name}</h3>
+                  </Link>
+                  <p>{s.summary}</p>
+                  <Link
+                    className="stone-cta"
+                    href={"/free-estimate?material=" + s.name}
+                  >
+                    Estimate {s.name} Project <Arrow />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className="division process">
+            <h2>From Measurement to Installation</h2>
+            <div className="process-list">
+              {(["Measure", "Fabricate", "Install"] as const).map((p) => (
+                <div key={p}>
+                  <ProcessIcon kind={p} />
+                  <span>{p}</span>
+                </div>
+              ))}
+            </div>
+            <Link href="/free-estimate" className="cta">
+              Start Your Free Estimate <Arrow />
+            </Link>
+            <p className="micro">Custom Quartz · Granite · Quartzite</p>
+            <p className="signoff">EPIC Countertop · Florida</p>
+          </section>
+          <ul className="trust-list" aria-label="Our services">
+            {[
+              "Free Estimates",
+              "Precise Measurement",
+              "Custom Fabrication",
+              "Professional Installation",
+              "Quality Materials",
+              "Florida Service",
+            ].map((item) => (
+              <li key={item}>
+                <span aria-hidden="true">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <Footer />
+      {jsonLd({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "EPIC Countertop",
+        url: siteUrl(),
+        logo: siteUrl() + "/images/epic-original.webp",
+        areaServed: { "@type": "State", name: "Florida" },
+      })}
+    </div>
+  );
+}
