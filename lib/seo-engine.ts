@@ -1,3 +1,4 @@
+import { outdoorServices } from "./phase-two";
 import { areas, areaServices } from "./areas";
 export const SEO_TARGET = 3000;
 export const materials = ["quartz", "granite", "marble", "quartzite"] as const;
@@ -7,11 +8,11 @@ const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 export type SeoCandidate = { city: string; cityName: string; service: string; path: string; title: string; status: "existing" | "draft" };
 export function seoInventory(): SeoCandidate[] {
   const localities = [...areas.map(a => ({slug:a.slug,name:a.name,existing:areaServices(a)})), ...additionalLocalities.map(name => ({slug:slugify(name),name,existing:[] as string[]}))];
-  const services = [...intents, ...materials.flatMap(material => intents.map(intent => material + "-" + intent))];
+  const services = [...intents, ...outdoorServices, ...materials.flatMap(material => intents.map(intent => material + "-" + intent)).filter(s=>!["marble-countertop-installation","quartzite-countertop-replacement","quartzite-countertop-installation"].includes(s))];
   const inventory = localities.flatMap(a => services.map(service => ({
     city:a.slug, cityName:a.name, service,
     path:"/florida/" + a.slug + "/" + service,
-    title:service.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ") + " in " + a.name + ", FL",
+    title:service.split("-").map(w=>w==="bbq"?"BBQ":w.charAt(0).toUpperCase()+w.slice(1)).join(" ") + " in " + a.name + ", FL",
     status:a.existing.includes(service) ? "existing" as const : "draft" as const
   })));
   if (inventory.length !== SEO_TARGET || new Set(inventory.map(p=>p.path)).size !== SEO_TARGET) throw new Error("Invalid SEO inventory size or duplicate path");

@@ -1,3 +1,4 @@
+import { outdoorServices } from "../lib/phase-two";
 import Showroom from "./showroom";
 import Link from "next/link";
 import { Editorial, EstimateLink, Faq } from "./editorial";
@@ -14,6 +15,7 @@ const guidance: Record<string,string> = {
 function materialOf(p: SeoCandidate) { return materials.find(m => p.service.startsWith(m + "-")); }
 export function draftDescription(p: SeoCandidate) { return pilotContent[p.city + "/" + p.service]?.description ?? ("Plan your " + p.title.toLowerCase() + ". Compare materials, prepare project dimensions and request a free estimate. Service availability is confirmed by ZIP code."); }
 export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
+ const outdoor = outdoorServices.includes(p.service);
  const material = materialOf(p);
  const area = areas.find(a => a.slug === p.city);
  const related = area ? areaServices(area).filter(service => "/florida/" + area.slug + "/" + service !== p.path) : [];
@@ -24,12 +26,12 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  <EstimateLink />
  <h2>Plan your project</h2><p>{pilot?.advice ?? advice}</p>
  {pilot && <><h2>Before requesting your estimate</h2><p>{pilot.checklist}</p></>}
- <h2>Choose your countertop material</h2><p>{material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
+ <h2>Choose your countertop material</h2><p>{outdoor ? "Describe sun, rain and splash exposure. Check that the exact slab, finish and care products are rated for outdoor use with the supplier. A roof alone does not establish suitability." : material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
  <h2>What affects your estimate?</h2><p>Slab selection, dimensions, edge details, cutouts, access and installation requirements affect the final quote.</p>
- <Showroom local />
+ {outdoor ? <p><a className="cta" href="#estimate">Get My Outdoor Estimate</a></p> : <Showroom local />}
       <Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>
  <h2>Explore related countertop services</h2>
- <p className="links">{related.map(service => <Link key={service} href={"/florida/" + p.city + "/" + service}>{service === "countertops" ? "Countertops in " + p.cityName : area!.material + " countertops in " + p.cityName}</Link>)}<Link href="/services">Explore materials and services</Link><Link href="/service-areas">Browse service areas</Link><Link href="/for-contractors">Contractor projects</Link></p>
- <Estimate key={p.path} project={p.service.endsWith("kitchen-countertops") ? "Kitchen countertops" : p.service.endsWith("bathroom-countertops") ? "Bathroom countertops" : undefined} city={p.cityName} material={material ? material[0].toUpperCase()+material.slice(1) : undefined}/>
+ <p className="links">{outdoor && <Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ islands</Link>}{related.map(service => <Link key={service} href={"/florida/" + p.city + "/" + service}>{service === "countertops" ? "Countertops in " + p.cityName : area!.material + " countertops in " + p.cityName}</Link>)}<Link href="/services">Explore materials and services</Link><Link href="/service-areas">Browse service areas</Link><Link href="/for-contractors">Contractor projects</Link></p>
+ <Estimate key={p.path} project={outdoor ? "Outdoor kitchen" : p.service.endsWith("kitchen-countertops") ? "Kitchen countertops" : p.service.endsWith("bathroom-countertops") ? "Bathroom countertops" : undefined} city={p.cityName} material={material ? material[0].toUpperCase()+material.slice(1) : undefined}/>
  </Editorial>;
 }

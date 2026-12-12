@@ -1,4 +1,5 @@
 "use client";
+import { groups, groupByPath } from "../../lib/phase-two";
 import { useMemo, useState } from "react";
 import { seoInventory, SEO_TARGET } from "../../lib/seo-engine";
 import { pilotContent } from "../../lib/seo-pilot";
@@ -25,10 +26,11 @@ export default function SeoManager() {
   setReady(false);setProgress("");
   try{const r=await fetch("/api/admin/seo-reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p.path,version:version(p),decision})});if(!r.ok)throw Error();await refresh()}catch{await refresh();setError("Could not save review. Refresh and try again.")}
  }
+ const [category,setCategory]=useState("");
  const [query,setQuery]=useState("");
  const [status,setStatus]=useState("pending");
  const [page,setPage]=useState(0);
- const filtered=useMemo(()=>inventory.filter(p=>(status==="all"||(status==="pending"&&ready&&p.status==="draft"&&!!pilotContent[p.city+"/"+p.service]&&!isReleased(p)&&review(p)!=="approved")||(status==="pilot"?!!pilotContent[p.city+"/"+p.service]:status==="released"?isReleased(p):status==="draft"?p.status==="draft"&&!isReleased(p):p.status===status))&& (p.title+" "+p.path).toLowerCase().includes(query.toLowerCase())),[inventory,query,status,reviews,ready]);
+ const filtered=useMemo(()=>inventory.filter(p=>(!category||groupByPath[p.path]===category)&&(status==="all"||(status==="pending"&&ready&&p.status==="draft"&&!!pilotContent[p.city+"/"+p.service]&&!isReleased(p)&&review(p)!=="approved")||(status==="pilot"?!!pilotContent[p.city+"/"+p.service]:status==="released"?isReleased(p):status==="draft"?p.status==="draft"&&!isReleased(p):p.status===status))&& (p.title+" "+p.path).toLowerCase().includes(query.toLowerCase())),[inventory,query,status,reviews,ready,category]);
  const existing=inventory.filter(p=>p.status==="existing").length;
  const size=50;
  const waiting=inventory.filter(p=>p.status==="draft"&&!!pilotContent[p.city+"/"+p.service]&&!isReleased(p)&&review(p)!=="approved");
@@ -38,7 +40,7 @@ export default function SeoManager() {
    const targets=eligible(decision);
    if(!ready||busy||!targets.length)return;
    const action=decision==="reviewed"?"Mark as reviewed":"Approve";
-   if(!window.confirm(action+" — "+targets.length+" pages in this view?"+(query?" Filter: "+query:"")+" This will not release them to Google."))return;
+   if(!window.confirm(action+" — "+targets.length+" pages in this view?"+(category?" "+category:"")+(query?" Filter: "+query:"")+" This will not release them to Google."))return;
    setBusy(true);setError("");
    let saved=0;
    try {
@@ -63,15 +65,15 @@ export default function SeoManager() {
  return <main id="main" className="admin admin-shell">
  <h1>SEO Manager</h1>{error&&<p role="alert">{error} <button type="button" onClick={()=>void refresh()}>Retry</button></p>}
  <section className="panel"><h2>Pending approvals {ready?"("+waiting.length+")":""}</h2>
- <p>Review the pages first, then approve them. Approved pages leave this list. Release for indexing is separate.</p>
+ <p>Filter by service to review a complete group. Batch actions apply to the current page only (up to 50). Approved pages leave this list. Release for indexing is separate.</p>
  <p role="status">{progress}</p>
  <details><summary>Page inventory</summary><p>Target: {SEO_TARGET.toLocaleString()} | Candidates: {inventory.length.toLocaleString()} | Existing editorial routes: {existing} | Drafts: {inventory.length-existing}</p>
- <p>Editorial pilot: {Object.keys(pilotContent).length} pages. Reviewed (awaiting approval): {ready?inventory.filter(p=>review(p)==="reviewed").length:"Unavailable"}. Approved: {ready?inventory.filter(p=>review(p)==="approved").length:"Unavailable"}.</p><p>Review decisions are stored on the server. Releases require a separate owner-authorized deployment.</p><p>Unreleased drafts are noindex and excluded from the sitemap. Existing routes are not proof of Google indexing.</p></details></section>
- <section className="panel"><fieldset disabled={busy} style={{border:0,padding:0,minWidth:0}}><div className="tool-row"><label>Search pages<input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="City, material or service"/></label><label>Status<select value={status} onChange={e=>{setStatus(e.target.value);setPage(0)}}><option value="pending">Pending approvals</option><option value="all">All</option><option value="existing">Existing editorial</option><option value="draft">Draft / noindex</option><option value="pilot">Editorial pilot</option><option value="released">Released in this build</option></select></label><button type="button" onClick={exportCsv}>Export CSV</button></div>
+ <p>Prepared guides: {Object.keys(pilotContent).length} pages. Reviewed (awaiting approval): {ready?inventory.filter(p=>review(p)==="reviewed").length:"Unavailable"}. Approved: {ready?inventory.filter(p=>review(p)==="approved").length:"Unavailable"}.</p><p>Review decisions are stored on the server. Releases require a separate owner-authorized deployment.</p><p>Unreleased drafts are noindex and excluded from the sitemap. Existing routes are not proof of Google indexing.</p></details></section>
+ <section className="panel"><fieldset disabled={busy} style={{border:0,padding:0,minWidth:0}}><div className="tool-row"><label>Search pages<input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="City, material or service"/></label><label>Phase 2 service<select value={category} onChange={e=>{setPage(0);setCategory(e.target.value)}}><option value="">All services</option>{groups.map(g=><option key={g} value={g}>{g}</option>)}</select></label><label>Status<select value={status} onChange={e=>{setStatus(e.target.value);setPage(0)}}><option value="pending">Pending approvals</option><option value="all">All</option><option value="existing">Existing editorial</option><option value="draft">Draft / noindex</option><option value="pilot">All prepared guides</option><option value="released">Released in this build</option></select></label><button type="button" onClick={exportCsv}>Export CSV</button></div>
  <p>{filtered.length.toLocaleString()} matching pages</p>
  {status==="pending"&&ready&&<div className="tool-row">
- <button type="button" disabled={!eligible("reviewed").length} onClick={()=>void batch("reviewed")}>Mark all reviewed ({eligible("reviewed").length})</button>
- <button type="button" disabled={!eligible("approved").length} onClick={()=>void batch("approved")}>Approve reviewed ({eligible("approved").length})</button>
+ <button type="button" disabled={!eligible("reviewed").length} onClick={()=>void batch("reviewed")}>Mark visible reviewed ({eligible("reviewed").length})</button>
+ <button type="button" disabled={!eligible("approved").length} onClick={()=>void batch("approved")}>Approve visible reviewed ({eligible("approved").length})</button>
  </div>}
  {status==="pending"&&ready?<div>{visible.map(p=><div key={p.path} style={{padding:"12px 0",borderBottom:"1px solid #dedede"}}>
  <a href={p.path} target="_blank" rel="noopener noreferrer"><strong>{p.title} ↗</strong></a>

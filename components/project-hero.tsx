@@ -1,8 +1,9 @@
+import { outdoorServices } from "../lib/phase-two";
 import { projects, stones } from "../lib/catalog";
 
 export default function ProjectHero({ path }: { path: string }) {
   const slug = path.split("/").pop() || "";
-  const project = projects.find(p =>
+  const project = outdoorServices.includes(slug) ? projects.find(p=>p.image==="outdoor") : projects.find(p =>
     (p.image === "bathroom" || p.image === "outdoor") && slug.includes(p.image)
   );
   const stone = stones.find(s => slug.startsWith(s.name.toLowerCase() + "-"));
