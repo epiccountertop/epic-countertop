@@ -133,6 +133,10 @@ export default function Estimate({ project, material, city }: Preset) {
     if (sent.current) return;
     error("");
     const digits = phone.replace(/\D/g, "");
+    if (geo.zip !== zip || !geo.city || answers.some((answer, i) => !questions[i].options.includes(answer))) {
+      error("Please review your project details and ZIP code before submitting.");
+      return;
+    }
     if (name.trim().length < 2 || digits.length !== 10 || !consent) {
       error("Enter your name, ten-digit phone number, and contact permission.");
       return;
@@ -185,7 +189,7 @@ export default function Estimate({ project, material, city }: Preset) {
       : "You’re one step away from your free estimate!");
   if (receipt)
     return (
-      <section className="form-card receipt" role="status">
+      <section id="estimate" className="form-card receipt" role="status">
         <div className="checkmark">✓</div>
         <h2 ref={heading} tabIndex={-1}>
           Thank you! Your request has been received.
@@ -284,7 +288,7 @@ export default function Estimate({ project, material, city }: Preset) {
             <p className="muted">
               {city
                 ? "Planning a project in " + city + "? Enter its ZIP code."
-                : "Enter your Florida project ZIP code to check service availability."}
+                : "Enter your Florida project ZIP code. Our team will confirm service availability."}
             </p>
             <label>
               Project ZIP code
@@ -318,7 +322,7 @@ export default function Estimate({ project, material, city }: Preset) {
                   </button>
                 </p>
               ) : geo.zip === zip && geo.city ? (
-                <p className="geo-ok">✓ Service available in {geo.city}, FL</p>
+                <p className="geo-ok">✓ Project location: {geo.city}, FL</p>
               ) : null}
             </div>
             <button
