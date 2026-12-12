@@ -1,9 +1,10 @@
+import Showroom from "../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "../../../lib/services";
 import { areas } from "../../../lib/areas";
 import { meta, jsonLd } from "../../../lib/seo";
-import { Editorial, Faq } from "../../../components/editorial";
+import { Editorial, EstimateLink, Faq } from "../../../components/editorial";
 import Estimate from "../../estimate";
 type Props = { params: Promise<{ slug: string }> };
 const get = (slug: string) =>
@@ -27,6 +28,8 @@ export default async function Page({ params }: Props) {
       parents={[{ label: "Services", path: "/services" }]}
     >
       <p className="sub">{s.text}</p>
+      <EstimateLink />
+      <Showroom local />
       <Faq items={[{ q: s.q, a: s.a }]} />
       <p className="links">
         {areas

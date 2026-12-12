@@ -1,3 +1,4 @@
+import ProjectHero from "./project-hero";
 import Link from "next/link";
 import { Header, Footer, Arrow } from "./brand";
 import { breadcrumb, jsonLd } from "../lib/seo";
@@ -12,14 +13,16 @@ export function Editorial({
   parents?: { label: string; path: string }[];
   children: React.ReactNode;
 }) {
+  const landing = path.startsWith("/florida/") || path.startsWith("/services/");
   const items = [
     { label: "Home", path: "/" },
     ...parents,
     { label: title, path },
   ];
   return (
-    <div className="shell">
+    <div className={landing ? "shell home-showroom local-showroom" : "shell"}>
       <Header />
+      {landing && <ProjectHero path={path} />}
       <main id="main" className="editorial">
         <nav className="crumb" aria-label="Breadcrumb">
           {items.map((p, i) => (
@@ -33,11 +36,20 @@ export function Editorial({
             </span>
           ))}
         </nav>
+        {landing && <p className="eyebrow">Florida countertop specialists</p>}
         <h1>{title}</h1>
         {children}
       </main>
       <Footer />
       {breadcrumb(items)}
+    </div>
+  );
+}
+export function EstimateLink() {
+  return (
+    <div className="local-estimate">
+      <a className="cta" href="#estimate">Get My Free Estimate <Arrow /></a>
+      <p className="micro">No obligation. Check availability with your project ZIP code.</p>
     </div>
   );
 }

@@ -786,3 +786,55 @@ progress::-moz-progress-bar {
   color: var(--copper);
   margin-right: 3px;
 }
+
+/* Home-only responsive showroom layout; preserve the approved mobile identity. */
+.home-showroom .project img { border-radius: 12px; }
+.home-showroom .stone { box-shadow: 0 8px 24px #06435409; }
+.home-showroom .intro .cta { max-width: 440px; }
+.home-showroom .intro .micro { max-width: 440px; }
+@media (min-width: 960px) {
+  .home-showroom { max-width: 1240px; padding: 0 32px; }
+  .home-showroom .hero { margin: 0; }
+  .home-showroom .hero img { aspect-ratio: 2.35; border-radius: 20px; object-position: center; }
+  .home-showroom .inset { padding: 0 24px; }
+  .home-showroom .intro { padding: 42px 0; }
+  .home-showroom .intro h1 { font-size: clamp(48px, 5vw, 68px); max-width: 850px; }
+  .home-showroom .project-grid, .home-showroom .stone-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  .home-showroom .division { padding: 44px 0; }
+  .home-showroom .process .cta { max-width: 440px; margin: 12px auto; }
+  .home-showroom .trust-list { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .home-showroom .intro .form-card { max-width: 680px; }
+}
+
+.local-estimate { margin: 20px 0 28px; }
+.local-estimate .cta { max-width: 440px; }
+.editorial #estimate { scroll-margin-top: 20px; }
+
+@media (min-width: 761px) {
+  .shell:has(> .editorial) > .hero img {
+    height: clamp(190px, 30vh, 320px);
+    object-position: center 60%;
+  }
+  .editorial:has(.local-estimate) h1 {
+    font-size: clamp(34px, 4vw, 42px);
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .editorial .local-estimate { margin-top: 14px; }
+  .editorial .local-estimate .micro { max-width: 440px; }
+}
+
+.local-showroom .editorial > :is(p:not(.links), h1, h2, .faq, .form-card) { max-width: 760px; }
+.local-showroom .editorial .form-card { margin-inline: auto; }
+.local-showroom .editorial .process .cta { max-width: 440px; margin: 12px auto; }
+.local-showroom .editorial .trust-list { padding-left: 0; }
+.local-showroom .editorial .division > h2 { margin-top: 8px; }
+.local-showroom .editorial .stone p { margin: 6px 0 0; }
+.local-showroom .editorial .local-estimate .cta { margin: 0; }
+.local-showroom .local-estimate .micro { max-width: 440px; }
+@media (min-width: 961px) {
+  .local-showroom .editorial { padding-inline: 24px; }
+  .local-showroom .editorial > .sub { max-width: 880px; }
+  .local-showroom .editorial > .faq { margin-inline: auto; }
+  .local-showroom .editorial > .links { text-align: center; }
+}

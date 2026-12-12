@@ -1,10 +1,15 @@
+import { pilotContent } from "../../../../lib/seo-pilot";
+import Showroom from "../../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { areas, areaServices } from "../../../../lib/areas";
 import { stones } from "../../../../lib/catalog";
 import { meta, jsonLd } from "../../../../lib/seo";
-import { Editorial, Faq } from "../../../../components/editorial";
+import { Editorial, EstimateLink, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
+import { seoInventory } from "../../../../lib/seo-engine";
+import { DraftSeoPage, draftDescription } from "../../../../components/draft-seo";
+import { isReleased } from "../../../../lib/seo-release";
 type Params = { params: Promise<{ city: string; service: string }> };
 function get(city: string, service: string) {
   const a = areas.find((x) => x.slug === city);
@@ -24,7 +29,12 @@ function get(city: string, service: string) {
       ", FL",
   };
 }
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 86400;
+function draft(city: string, service: string) {
+  if (!Object.prototype.hasOwnProperty.call(pilotContent, city + "/" + service)) return undefined;
+  return seoInventory().find(p => p.city === city && p.service === service && p.status === "draft");
+}
 export function generateStaticParams() {
   return areas.flatMap((a) =>
     areaServices(a).map((service) => ({ city: a.slug, service })),
@@ -32,11 +42,15 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params) {
   const p = await params;
+  const candidate = draft(p.city, p.service);
+  if (candidate) return { ...meta(candidate.title, draftDescription(candidate), candidate.path), robots: { index: isReleased(candidate), follow: true } };
   const { title, path, a, stone } = get(p.city, p.service);
   return meta(title, stone ? a.brief : a.note, path);
 }
 export default async function Page({ params }: Params) {
   const p = await params;
+  const candidate = draft(p.city, p.service);
+  if (candidate) return <DraftSeoPage candidate={candidate} />;
   const { a, stone, path, title } = get(p.city, p.service);
   return (
     <Editorial
@@ -45,6 +59,7 @@ export default async function Page({ params }: Params) {
       parents={[{ label: "Service areas", path: "/service-areas" }]}
     >
       <p className="sub">{stone ? a.brief : a.note}</p>
+      <EstimateLink />
       <h2>
         {stone
           ? "Planning your " + stone.name.toLowerCase() + " layout"
@@ -55,6 +70,7 @@ export default async function Page({ params }: Params) {
           ? stone.detail
           : "We measure the finished cabinets, review the slab layout with you, and coordinate installation. Your ZIP code helps us plan the visit."}
       </p>
+      <Showroom local />
       <Faq
         items={
           stone
