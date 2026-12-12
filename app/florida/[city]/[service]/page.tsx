@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { areas, areaServices } from "../../../../lib/areas";
 import { stones } from "../../../../lib/catalog";
 import { meta, jsonLd } from "../../../../lib/seo";
-import { Editorial, Faq } from "../../../../components/editorial";
+import { Editorial, EstimateLink, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
 import { seoInventory } from "../../../../lib/seo-engine";
 import { DraftSeoPage, draftDescription } from "../../../../components/draft-seo";
@@ -56,6 +56,7 @@ export default async function Page({ params }: Params) {
       parents={[{ label: "Service areas", path: "/service-areas" }]}
     >
       <p className="sub">{stone ? a.brief : a.note}</p>
+      <EstimateLink />
       <h2>
         {stone
           ? "Planning your " + stone.name.toLowerCase() + " layout"

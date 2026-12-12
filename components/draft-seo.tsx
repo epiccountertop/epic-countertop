@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Editorial, Faq } from "./editorial";
+import { Editorial, EstimateLink, Faq } from "./editorial";
 import Estimate from "../app/estimate";
 import { materials, type SeoCandidate } from "../lib/seo-engine";
 import { pilotContent } from "../lib/seo-pilot";
@@ -20,8 +20,7 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  const advice = p.service.includes("bathroom") ? "Measure vanity depth and confirm sink and faucet specifications." : p.service.includes("kitchen") ? "Bring cabinet plans, appliance specifications and island dimensions." : p.service.includes("replacement") ? "Photograph existing cabinets, backsplash and plumbing before discussing removal." : p.service.includes("installation") ? "Confirm cabinet readiness, access and sink specifications before scheduling measurement." : "Prepare approximate dimensions, preferred colors and photos of the project.";
  return <Editorial title={pilot?.title ?? p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
  <p className="sub">{pilot?.intro ?? draftDescription(p)}</p>
- <p><a className="cta" href="#estimate">Get My Free Estimate</a></p>
- <p>Free estimate. No obligation. Enter your project ZIP code to confirm service availability.</p>
+ <EstimateLink />
  <h2>Plan your project</h2><p>{pilot?.advice ?? advice}</p>
  {pilot && <><h2>Before requesting your estimate</h2><p>{pilot.checklist}</p></>}
  <h2>Choose your countertop material</h2><p>{material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>

@@ -805,3 +805,7 @@ progress::-moz-progress-bar {
   .home-showroom .trust-list { grid-template-columns: repeat(6,minmax(0,1fr)); }
   .home-showroom .intro .form-card { max-width: 680px; }
 }
+
+.local-estimate { margin: 20px 0 28px; }
+.local-estimate .cta { max-width: 440px; }
+.editorial #estimate { scroll-margin-top: 20px; }

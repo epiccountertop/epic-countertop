@@ -1,3 +1,4 @@
+import ProjectHero from "../components/project-hero";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { Arrow, Footer, Header, ProcessIcon } from "../components/brand";
@@ -12,18 +13,7 @@ export default async function Home() {
       <Header />
       <main id="main">
         {visual && (
-          <picture className="hero">
-            <img
-              src="/images/kitchen-1440.webp"
-              srcSet="/images/kitchen-720.webp 720w, /images/kitchen-1440.webp 1440w"
-              sizes="(max-width: 760px) 100vw, (max-width: 960px) 760px, 1176px"
-              width="1440"
-              height="810"
-              fetchPriority="high"
-              loading="eager"
-              alt="Kitchen design inspiration with a Calacatta-style waterfall island, oak cabinetry, and four woven stools"
-            />
-          </picture>
+          <ProjectHero path="/" />
         )}
         <div className="inset">
           <section className="intro">
