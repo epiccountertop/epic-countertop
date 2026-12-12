@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Verify staging intake
         env:
-          EPIC_TEST_URL: https://epic-countertop-qgafhdowy-epic-247c.vercel.app
+          EPIC_TEST_URL: https://epic-countertop-9m0ffox7p-epic-247c.vercel.app
           EPIC_STAGING_WRITE_CONFIRMED: 'yes'
           EPIC_PREVIEW_BYPASS: ${{ secrets.EPIC_PREVIEW_BYPASS }}
         run: |
