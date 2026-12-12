@@ -9,7 +9,7 @@ import { Editorial, EstimateLink, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
 import { seoInventory } from "../../../../lib/seo-engine";
 import { DraftSeoPage, draftDescription } from "../../../../components/draft-seo";
-import { isReleased } from "../../../../lib/seo-release";
+import { isReleased, releasedPaths } from "../../../../lib/seo-release";
 type Params = { params: Promise<{ city: string; service: string }> };
 function get(city: string, service: string) {
   const a = areas.find((x) => x.slug === city);
@@ -52,6 +52,7 @@ export default async function Page({ params }: Params) {
   const candidate = draft(p.city, p.service);
   if (candidate) return <DraftSeoPage candidate={candidate} />;
   const { a, stone, path, title } = get(p.city, p.service);
+  const related = stone ? [] : releasedPaths().filter(url => url.startsWith("/florida/" + a.slug + "/"));
   return (
     <Editorial
       path={path}
@@ -119,6 +120,9 @@ export default async function Page({ params }: Params) {
             {a.material} countertops in {a.name}
           </Link>
         )}
+        {related.map(url => (
+          <Link key={url} href={url}>{pilotContent[url.slice("/florida/".length)].title}</Link>
+        ))}
         <Link href="/for-contractors">Contractor projects</Link>
       </p>
       <Estimate city={a.name} material={stone?.name} />
