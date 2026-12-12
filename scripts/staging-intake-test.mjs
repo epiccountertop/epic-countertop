@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-const base = "https://epic-countertop-9m0ffox7p-epic-247c.vercel.app";
+const base = "https://epic-countertop-k1aecle2p-epic-247c.vercel.app";
 assert.equal(process.env.EPIC_TEST_URL, base, "Explicit staging URL required");
 const bypass = process.env.EPIC_PREVIEW_BYPASS;
 const headers = {"Content-Type":"application/json",Origin:base,...(bypass?{"x-vercel-protection-bypass":bypass}:{})};
@@ -17,6 +17,9 @@ const id=randomUUID();
 const body={name:"STAGING AUTOMATED TEST",email:id+"@example.invalid",phone:"40755501"+String(Math.floor(Math.random()*100)).padStart(2,"0"),answers:["Kitchen countertops","Quartz","Under 30 sq. ft.","Just exploring"],zip:"32801",consent:true,promo:false,request_id:id,website:"",allowAds:false,attribution:{traffic_source:"Staging test",landing_page:"/free-estimate"}};
 const post=async payload=>{const r=await request("/api/leads",{method:"POST",body:JSON.stringify(payload)});return {status:r.status,data:await r.json()};};
 assert.equal((await post({...body,consent:false})).status,400);
+assert.equal((await post({...body,website:"bot"})).status,400);
+assert.equal((await post({...body,zip:"10001"})).status,422);
+assert.equal((await post({...body,phone:"123"})).status,400);
 const first=await post(body);
 assert.equal(first.status,201);
 assert.ok(first.data.lead_code && first.data.event_id);
