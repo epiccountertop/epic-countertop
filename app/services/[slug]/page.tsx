@@ -1,3 +1,4 @@
+import Showroom from "../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "../../../lib/services";
@@ -28,6 +29,7 @@ export default async function Page({ params }: Props) {
     >
       <p className="sub">{s.text}</p>
       <EstimateLink />
+      <Showroom local />
       <Faq items={[{ q: s.q, a: s.a }]} />
       <p className="links">
         {areas

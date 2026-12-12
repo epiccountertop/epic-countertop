@@ -1,3 +1,4 @@
+import Showroom from "../../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { areas, areaServices } from "../../../../lib/areas";
@@ -67,6 +68,7 @@ export default async function Page({ params }: Params) {
           ? stone.detail
           : "We measure the finished cabinets, review the slab layout with you, and coordinate installation. Your ZIP code helps us plan the visit."}
       </p>
+      <Showroom local />
       <Faq
         items={
           stone

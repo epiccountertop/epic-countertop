@@ -823,3 +823,18 @@ progress::-moz-progress-bar {
   .editorial .local-estimate { margin-top: 14px; }
   .editorial .local-estimate .micro { max-width: 440px; }
 }
+
+.local-showroom .editorial > :is(p:not(.links), h1, h2, .faq, .form-card) { max-width: 760px; }
+.local-showroom .editorial .form-card { margin-inline: auto; }
+.local-showroom .editorial .process .cta { max-width: 440px; margin: 12px auto; }
+.local-showroom .editorial .trust-list { padding-left: 0; }
+.local-showroom .editorial .division > h2 { margin-top: 8px; }
+.local-showroom .editorial .stone p { margin: 6px 0 0; }
+.local-showroom .editorial .local-estimate .cta { margin: 0; }
+.local-showroom .local-estimate .micro { max-width: 440px; }
+@media (min-width: 961px) {
+  .local-showroom .editorial { padding-inline: 24px; }
+  .local-showroom .editorial > .sub { max-width: 880px; }
+  .local-showroom .editorial > .faq { margin-inline: auto; }
+  .local-showroom .editorial > .links { text-align: center; }
+}

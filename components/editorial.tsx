@@ -20,7 +20,7 @@ export function Editorial({
     { label: title, path },
   ];
   return (
-    <div className="shell">
+    <div className={landing ? "shell home-showroom local-showroom" : "shell"}>
       <Header />
       {landing && <ProjectHero path={path} />}
       <main id="main" className="editorial">
