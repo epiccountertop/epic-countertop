@@ -1,16 +1,18 @@
 import { hash, rpc } from "./server";
 const env = process.env;
+// Fail closed outside production, including previews with inherited credentials.
+const deliveryAllowed = () => env.VERCEL_ENV === "production" && env.EPIC_TEST_MODE !== "true";
 export const smsReady = () =>
-  Boolean(
+  deliveryAllowed() && Boolean(
     env.TWILIO_ACCOUNT_SID &&
     env.TWILIO_AUTH_TOKEN &&
     env.TWILIO_PHONE_NUMBER &&
     env.EPIC_SMS_TO,
   );
 export const metaReady = () =>
-  Boolean(env.NEXT_PUBLIC_META_PIXEL_ID && env.META_CAPI_TOKEN);
+  deliveryAllowed() && Boolean(env.NEXT_PUBLIC_META_PIXEL_ID && env.META_CAPI_TOKEN);
 const emailReady = () =>
-  Boolean(env.RESEND_API_KEY && env.EPIC_EMAIL_FROM && env.EPIC_EMAIL_TO);
+  deliveryAllowed() && Boolean(env.RESEND_API_KEY && env.EPIC_EMAIL_FROM && env.EPIC_EMAIL_TO);
 type Delivery = {
   id: string;
   lease: string;
@@ -120,6 +122,7 @@ async function send(channel: string, job: Delivery) {
   if (!response.ok) throw new Error("Provider HTTP " + response.status);
 }
 export async function flushDeliveries(lead?: string, limit = 10) {
+  if (!deliveryAllowed()) return [];
   const channels = [
     ...(emailReady() ? ["email"] : []),
     ...(smsReady() ? ["sms"] : []),
