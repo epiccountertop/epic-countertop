@@ -786,3 +786,22 @@ progress::-moz-progress-bar {
   color: var(--copper);
   margin-right: 3px;
 }
+
+/* Home-only responsive showroom layout; preserve the approved mobile identity. */
+.home-showroom .project img { border-radius: 12px; }
+.home-showroom .stone { box-shadow: 0 8px 24px #06435409; }
+.home-showroom .intro .cta { max-width: 440px; }
+.home-showroom .intro .micro { max-width: 440px; }
+@media (min-width: 960px) {
+  .home-showroom { max-width: 1240px; padding: 0 32px; }
+  .home-showroom .hero { margin: 0; }
+  .home-showroom .hero img { aspect-ratio: 2.35; border-radius: 20px; object-position: center; }
+  .home-showroom .inset { padding: 0 24px; }
+  .home-showroom .intro { padding: 42px 0; }
+  .home-showroom .intro h1 { font-size: clamp(48px, 5vw, 68px); max-width: 850px; }
+  .home-showroom .project-grid, .home-showroom .stone-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  .home-showroom .division { padding: 44px 0; }
+  .home-showroom .process .cta { max-width: 440px; margin: 12px auto; }
+  .home-showroom .trust-list { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .home-showroom .intro .form-card { max-width: 680px; }
+}
