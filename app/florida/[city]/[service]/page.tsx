@@ -7,6 +7,7 @@ import { Editorial, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
 import { seoInventory } from "../../../../lib/seo-engine";
 import { DraftSeoPage, draftDescription } from "../../../../components/draft-seo";
+import { isReleased } from "../../../../lib/seo-release";
 type Params = { params: Promise<{ city: string; service: string }> };
 function get(city: string, service: string) {
   const a = areas.find((x) => x.slug === city);
@@ -39,7 +40,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
-  if (candidate) return { ...meta(candidate.title, draftDescription(candidate), candidate.path), robots: { index: false, follow: true } };
+  if (candidate) return { ...meta(candidate.title, draftDescription(candidate), candidate.path), robots: { index: isReleased(candidate), follow: true } };
   const { title, path, a, stone } = get(p.city, p.service);
   return meta(title, stone ? a.brief : a.note, path);
 }
