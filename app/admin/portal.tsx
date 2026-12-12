@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "../../components/brand";
 import Dashboard, { type Data } from "./dashboard";
+import SeoManager from "./seo-manager";
 type Mode = "login" | "signup" | "recover" | "password";
 export default function Admin() {
   const [mode, setMode] = useState<Mode>("login"),
@@ -11,6 +12,7 @@ export default function Admin() {
     [busy, setBusy] = useState(false),
     [data, setData] = useState<Data | null>(null),
     [loading, setLoading] = useState(true);
+  const [tab,setTab] = useState<"leads"|"seo">("leads");
   const seq = useRef(0);
   const load = useCallback(async () => {
     const id = ++seq.current;
@@ -94,6 +96,7 @@ export default function Admin() {
       await session({ action: "logout" });
       seq.current++;
       setData(null);
+      setTab("leads");
       setPassword("");
       setMode("login");
       message("Signed out.");
@@ -103,7 +106,7 @@ export default function Admin() {
   }
   if (data)
     return (
-      <Dashboard data={data} refresh={load} logout={logout} connection={msg} />
+      <><nav className="admin tool-row" aria-label="Admin sections"><button type="button" aria-pressed={tab==="leads"} onClick={()=>setTab("leads")}>Lead Dashboard</button><button type="button" aria-pressed={tab==="seo"} onClick={()=>setTab("seo")}>SEO Manager</button><button type="button" onClick={logout}>Sign out</button></nav>{tab==="seo"?<SeoManager/>:<Dashboard data={data} refresh={load} logout={logout} connection={msg} />}</>
     );
   return (
     <main id="main" className="admin admin-shell">
