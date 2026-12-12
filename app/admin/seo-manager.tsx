@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { seoInventory, SEO_TARGET } from "../../lib/seo-engine";
 import { pilotContent } from "../../lib/seo-pilot";
 import { useEffect } from "react";
+import { isReleased } from "../../lib/seo-release";
 type Review = { version:string; decision:"reviewed"|"approved"; date:string };
 
 export default function SeoManager() {
@@ -37,10 +38,10 @@ export default function SeoManager() {
  return <main id="main" className="admin admin-shell">
  <h1>SEO Manager</h1>{error&&<p role="alert">{error}</p>}
  <section className="panel"><h2>Page inventory</h2><p>Target: {SEO_TARGET.toLocaleString()} | Candidates: {inventory.length.toLocaleString()} | Existing editorial routes: {existing} | Drafts: {inventory.length-existing}</p>
- <p>Editorial pilot: {Object.keys(pilotContent).length} pages. Reviewed: {inventory.filter(p=>review(p)==="reviewed").length}. Approved: {inventory.filter(p=>review(p)==="approved").length}.</p><p>Review decisions are stored on the server. They do not publish pages or change indexing.</p><p>Google indexing and organic performance: not connected. Drafts are noindex and excluded from the sitemap. Existing routes are not proof of Google indexing.</p></section>
+ <p>Editorial pilot: {Object.keys(pilotContent).length} pages. Reviewed: {inventory.filter(p=>review(p)==="reviewed").length}. Approved: {inventory.filter(p=>review(p)==="approved").length}.</p><p>Review decisions are stored on the server. Releases require a separate owner-authorized deployment.</p><p>Google indexing and organic performance: not connected. Drafts are noindex and excluded from the sitemap. Existing routes are not proof of Google indexing.</p></section>
  <section className="panel"><div className="tool-row"><label>Search pages<input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="City, material or service"/></label><label>Status<select value={status} onChange={e=>{setStatus(e.target.value);setPage(0)}}><option value="all">All</option><option value="existing">Existing editorial</option><option value="draft">Draft / noindex</option></select></label><button type="button" onClick={exportCsv}>Export CSV</button></div>
  <p>{filtered.length.toLocaleString()} matching pages</p>
- <div style={{overflowX:"auto"}}><table><thead><tr><th>Page</th><th>Status</th><th>Preview</th><th>Editorial review</th></tr></thead><tbody>{filtered.slice(page*size,(page+1)*size).map(p=><tr key={p.path}><td>{p.title}<br/><small>{p.path}</small></td><td>{p.status==="draft"?"Draft / noindex":"Existing editorial"}</td><td><a href={p.path} target="_blank" rel="noopener noreferrer">Open</a></td><td>{p.status==="existing"?"Existing":pilotContent[p.city+"/"+p.service]?<><span>{review(p)||"Pending review"}</span> <button disabled={!ready||!!review(p)} onClick={()=>decide(p,"reviewed")}>Mark reviewed</button> <button disabled={!ready||review(p)!=="reviewed"} onClick={()=>decide(p,"approved")}>Approve</button></>:"Content pending"}</td></tr>)}</tbody></table></div>
+ <div style={{overflowX:"auto"}}><table><thead><tr><th>Page</th><th>Status</th><th>Preview</th><th>Editorial review</th></tr></thead><tbody>{filtered.slice(page*size,(page+1)*size).map(p=><tr key={p.path}><td>{p.title}<br/><small>{p.path}</small></td><td>{p.status==="draft"?(isReleased(p)?"Released in this build":"Draft / noindex"):"Existing editorial"}</td><td><a href={p.path} target="_blank" rel="noopener noreferrer">Open</a></td><td>{p.status==="existing"?"Existing":pilotContent[p.city+"/"+p.service]?<><span>{review(p)||"Pending review"}</span> <button disabled={!ready||!!review(p)} onClick={()=>decide(p,"reviewed")}>Mark reviewed</button> <button disabled={!ready||review(p)!=="reviewed"} onClick={()=>decide(p,"approved")}>Approve</button></>:"Content pending"}</td></tr>)}</tbody></table></div>
  <div className="tool-row"><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</button><span>Page {page+1} of {Math.max(1,Math.ceil(filtered.length/size))}</span><button disabled={(page+1)*size>=filtered.length} onClick={()=>setPage(p=>p+1)}>Next</button></div></section>
  </main>;
 }
