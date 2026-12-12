@@ -42,7 +42,7 @@ export default async function Home() {
             <div className="project-grid">
               {projects.map((p) => (
                 <Link
-                  aria-label={p.label}
+                  aria-label={p.image === "outdoor" ? "Outdoor Kitchens & BBQ Islands" : p.label}
                   className="project"
                   key={p.value}
                   href={"/free-estimate?project=" + encodeURIComponent(p.value)}
@@ -54,10 +54,16 @@ export default async function Home() {
                     alt={p.alt}
                     loading="lazy"
                   />
-                  <span>{p.label}</span>
+                  <span>{p.image === "outdoor" ? "Outdoor & BBQ" : p.label}</span>
                 </Link>
               ))}
             </div>
+          </section>
+          <section className="division">
+            <p className="eyebrow">Patios &amp; lanais</p>
+            <h2>Outdoor Kitchens &amp; BBQ Islands</h2>
+            <p className="sub">Make room for the grill, a prep area and a place to serve. Plan a custom stone countertop for a new island or an existing patio kitchen.</p>
+            <Link href="/services/outdoor-kitchens" className="cta">Explore Outdoor Countertops <Arrow /></Link>
           </section>
           <Showroom />
         </div>

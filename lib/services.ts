@@ -29,8 +29,8 @@ export const services = [
   },
   {
     slug: "outdoor-kitchens",
-    title: "Outdoor Kitchen Countertops",
-    text: "Bring your grill model, exposure to sun and rain, and a plan of the outdoor cabinets. We review materials suitable for the setting and plan openings around the appliance specifications.",
+    title: "Outdoor Kitchen Countertops & BBQ Islands",
+    text: "Get a custom countertop for your grill island, patio bar or outdoor kitchen. We measure, fabricate and install stone surfaces across Florida.",
     q: "Can I use any indoor material outdoors?",
     a: "Suitability depends on the particular slab and its manufacturer’s outdoor rating. We review the exposure and material together.",
     material: undefined,
