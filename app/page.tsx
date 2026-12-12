@@ -8,7 +8,7 @@ export const metadata = { alternates: { canonical: "/" } };
 export default async function Home() {
   const visual = (await headers()).get("x-epic-variant") !== "B";
   return (
-    <div className="shell">
+    <div className="shell home-showroom">
       <Header />
       <main id="main">
         {visual && (
@@ -16,7 +16,7 @@ export default async function Home() {
             <img
               src="/images/kitchen-1440.webp"
               srcSet="/images/kitchen-720.webp 720w, /images/kitchen-1440.webp 1440w"
-              sizes="(max-width: 760px) 100vw, 760px"
+              sizes="(max-width: 760px) 100vw, (max-width: 960px) 760px, 1176px"
               width="1440"
               height="810"
               fetchPriority="high"
@@ -33,7 +33,7 @@ export default async function Home() {
               <br className="mobile-break" /> Starts Here.
             </h1>
             <p className="sub">
-              Beautiful countertops. Expert craftsmanship. Made for your home.
+              Custom quartz, granite and natural stone countertops. From measurement to installation.
             </p>
             {visual ? (
               <>
