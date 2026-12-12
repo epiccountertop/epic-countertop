@@ -3,6 +3,7 @@ import { Editorial, Faq } from "./editorial";
 import Estimate from "../app/estimate";
 import { materials, type SeoCandidate } from "../lib/seo-engine";
 import { pilotContent } from "../lib/seo-pilot";
+import { areas, areaServices } from "../lib/areas";
 const guidance: Record<string,string> = {
  quartz: "Compare full slab patterns and avoid direct contact with hot cookware. Confirm the manufacturer's care instructions.",
  granite: "Inspect natural mineral variation and discuss sealing requirements for the selected slab.",
@@ -13,6 +14,8 @@ function materialOf(p: SeoCandidate) { return materials.find(m => p.service.star
 export function draftDescription(p: SeoCandidate) { return "Plan your " + p.title.toLowerCase() + ". Compare materials, prepare project dimensions and request a free estimate. Service availability is confirmed by ZIP code."; }
 export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  const material = materialOf(p);
+ const area = areas.find(a => a.slug === p.city);
+ const related = area ? areaServices(area).filter(service => "/florida/" + area.slug + "/" + service !== p.path) : [];
  const pilot = pilotContent[p.city + "/" + p.service];
  const advice = p.service.includes("bathroom") ? "Measure vanity depth and confirm sink and faucet specifications." : p.service.includes("kitchen") ? "Bring cabinet plans, appliance specifications and island dimensions." : p.service.includes("replacement") ? "Photograph existing cabinets, backsplash and plumbing before discussing removal." : p.service.includes("installation") ? "Confirm cabinet readiness, access and sink specifications before scheduling measurement." : "Prepare approximate dimensions, preferred colors and photos of the project.";
  return <Editorial title={p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
@@ -21,7 +24,8 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  <h2>Choose your countertop material</h2><p>{material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
  <h2>What affects your estimate?</h2><p>Slab selection, dimensions, edge details, cutouts, access and installation requirements affect the final quote.</p>
  <Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>
- <p className="links"><Link href="/services">Explore materials and services</Link><Link href="/for-contractors">Contractor projects</Link></p>
+ <h2>Explore related countertop services</h2>
+ <p className="links">{related.map(service => <Link key={service} href={"/florida/" + p.city + "/" + service}>{service === "countertops" ? "Countertops in " + p.cityName : area!.material + " countertops in " + p.cityName}</Link>)}<Link href="/services">Explore materials and services</Link><Link href="/service-areas">Browse service areas</Link><Link href="/for-contractors">Contractor projects</Link></p>
  <Estimate city={p.cityName} material={material ? material[0].toUpperCase()+material.slice(1) : undefined}/>
  </Editorial>;
 }
