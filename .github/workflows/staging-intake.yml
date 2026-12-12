@@ -1,0 +1,32 @@
+name: Staging intake verification
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_isolation:
+        description: Confirm staging database and notification isolation
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: epic-staging-intake
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.ref == 'refs/heads/seo-engine-v1' && inputs.confirm_isolation == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: epic-staging
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify staging intake
+        env:
+          EPIC_TEST_URL: https://epic-countertop-qgafhdowy-epic-247c.vercel.app
+          EPIC_STAGING_WRITE_CONFIRMED: 'yes'
+          EPIC_PREVIEW_BYPASS: ${{ secrets.EPIC_PREVIEW_BYPASS }}
+        run: |
+          test -n "$EPIC_PREVIEW_BYPASS" || { echo "Missing staging preview authentication"; exit 1; }
+          node scripts/staging-intake-test.mjs
