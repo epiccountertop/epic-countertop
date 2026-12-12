@@ -11,15 +11,17 @@ const guidance: Record<string,string> = {
  quartzite: "Confirm the stone identification, inspect natural veining, and discuss sealing and seam placement."
 };
 function materialOf(p: SeoCandidate) { return materials.find(m => p.service.startsWith(m + "-")); }
-export function draftDescription(p: SeoCandidate) { return "Plan your " + p.title.toLowerCase() + ". Compare materials, prepare project dimensions and request a free estimate. Service availability is confirmed by ZIP code."; }
+export function draftDescription(p: SeoCandidate) { return pilotContent[p.city + "/" + p.service]?.description ?? ("Plan your " + p.title.toLowerCase() + ". Compare materials, prepare project dimensions and request a free estimate. Service availability is confirmed by ZIP code."); }
 export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  const material = materialOf(p);
  const area = areas.find(a => a.slug === p.city);
  const related = area ? areaServices(area).filter(service => "/florida/" + area.slug + "/" + service !== p.path) : [];
  const pilot = pilotContent[p.city + "/" + p.service];
  const advice = p.service.includes("bathroom") ? "Measure vanity depth and confirm sink and faucet specifications." : p.service.includes("kitchen") ? "Bring cabinet plans, appliance specifications and island dimensions." : p.service.includes("replacement") ? "Photograph existing cabinets, backsplash and plumbing before discussing removal." : p.service.includes("installation") ? "Confirm cabinet readiness, access and sink specifications before scheduling measurement." : "Prepare approximate dimensions, preferred colors and photos of the project.";
- return <Editorial title={p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
+ return <Editorial title={pilot?.title ?? p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
  <p className="sub">{pilot?.intro ?? draftDescription(p)}</p>
+ <p><a className="cta" href="#estimate">Get My Free Estimate</a></p>
+ <p>Free estimate. No obligation. Enter your project ZIP code to confirm service availability.</p>
  <h2>Plan your project</h2><p>{pilot?.advice ?? advice}</p>
  <h2>Choose your countertop material</h2><p>{material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
  <h2>What affects your estimate?</h2><p>Slab selection, dimensions, edge details, cutouts, access and installation requirements affect the final quote.</p>
