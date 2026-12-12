@@ -14,14 +14,14 @@ export default async function Home() {
         {visual && (
           <picture className="hero">
             <img
-              src="/images/kitchen-1440.webp"
-              srcSet="/images/kitchen-720.webp 720w, /images/kitchen-1440.webp 1440w"
+              src="https://images.pexels.com/photos/12119395/pexels-photo-12119395.jpeg?auto=compress&fit=crop&w=1440"
+              srcSet="https://images.pexels.com/photos/12119395/pexels-photo-12119395.jpeg?auto=compress&fit=crop&w=720 720w, https://images.pexels.com/photos/12119395/pexels-photo-12119395.jpeg?auto=compress&fit=crop&w=1440 1440w"
               sizes="(max-width: 760px) 100vw, 760px"
               width="1440"
               height="810"
               fetchPriority="high"
               loading="eager"
-              alt="Kitchen design inspiration with a Calacatta-style waterfall island, oak cabinetry, and four woven stools"
+              alt="Kitchen design inspiration with white cabinets, blue accents and a granite island with bar seating"
             />
           </picture>
         )}
