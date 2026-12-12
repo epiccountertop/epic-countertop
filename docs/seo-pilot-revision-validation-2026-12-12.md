@@ -1,0 +1,2 @@
+# Revised pilot validation
+Preview https://epic-countertop-3y9z1c85o-epic-247c.vercel.app, commit 38a7c8d16aedfa4cf7b58bc5d7222ee292e3c524. Ten pilot URLs returned HTTP 200, expected revised content (unchanged Windermere content), noindex and estimate element: 40 checks. Sitemap HTTP 200 and excludes all ten: 2 checks. No browser interaction or form submission performed in this run. Coverage, editorial differentiation, owner exact-version approval and production migration/release remain pending. No new pages authorized for indexing. Email alerts declined by owner.
