@@ -1,0 +1,3 @@
+# CRM validation — 2026-12-12
+
+Executed against the isolated staging Supabase project only, within a rolled-back SQL transaction. A synthetic intake through epic_submit succeeded. A simulated non-admin authenticated role could neither read nor update the synthetic lead. A simulated confirmed allowlisted administrator successfully updated the lead through Contacted, Estimate Scheduled, Estimate Sent, Negotiating and Closed Won, with estimate 2500 and final sale 2400, and verified the final row. These amounts are synthetic, not revenue. No actual user login, browser form POST, notification delivery, or production changes were performed. Remaining gates: authenticated browser CRM and full HTTP intake verification, visual review and owner-authorized release.
