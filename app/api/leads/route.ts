@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { questions } from "../../../lib/catalog";
 import { locate, ZipError } from "../../../lib/zip";
-import { networkKey, rpc, sameOrigin, smallBody } from "../../../lib/server";
+import { networkKey, projectUrl, rpc, sameOrigin, smallBody } from "../../../lib/server";
 import {
   flushDeliveries,
   smsReady,
@@ -15,7 +15,9 @@ const trim = (v: unknown, max = 200) =>
 export async function POST(req: Request) {
   if (!sameOrigin(req))
     return fail("Open the estimate form on our website.", 403);
-  if (process.env.LEADS_ENABLED !== "true")
+  if (process.env.LEADS_ENABLED !== "true" ||
+    (process.env.VERCEL_ENV !== "production" && projectUrl() !== "https://czovnoyhrctngepvumhn.supabase.co") ||
+    (process.env.VERCEL_ENV === "production" && projectUrl() !== "https://glhntiaiapohdwlytujf.supabase.co"))
     return fail(
       "Online estimates are temporarily unavailable. Please try again shortly.",
       503,
