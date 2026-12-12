@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-const base = "https://epic-countertop-qgafhdowy-epic-247c.vercel.app";
+const base = "https://epic-countertop-9m0ffox7p-epic-247c.vercel.app";
 assert.equal(process.env.EPIC_TEST_URL, base, "Explicit staging URL required");
 const bypass = process.env.EPIC_PREVIEW_BYPASS;
 const headers = {"Content-Type":"application/json",Origin:base,...(bypass?{"x-vercel-protection-bypass":bypass}:{})};
