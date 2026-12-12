@@ -23,6 +23,7 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  <p><a className="cta" href="#estimate">Get My Free Estimate</a></p>
  <p>Free estimate. No obligation. Enter your project ZIP code to confirm service availability.</p>
  <h2>Plan your project</h2><p>{pilot?.advice ?? advice}</p>
+ {pilot && <><h2>Before requesting your estimate</h2><p>{pilot.checklist}</p></>}
  <h2>Choose your countertop material</h2><p>{material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
  <h2>What affects your estimate?</h2><p>Slab selection, dimensions, edge details, cutouts, access and installation requirements affect the final quote.</p>
  <Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>
