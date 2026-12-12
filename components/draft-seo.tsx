@@ -30,6 +30,6 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
       <Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>
  <h2>Explore related countertop services</h2>
  <p className="links">{related.map(service => <Link key={service} href={"/florida/" + p.city + "/" + service}>{service === "countertops" ? "Countertops in " + p.cityName : area!.material + " countertops in " + p.cityName}</Link>)}<Link href="/services">Explore materials and services</Link><Link href="/service-areas">Browse service areas</Link><Link href="/for-contractors">Contractor projects</Link></p>
- <Estimate city={p.cityName} material={material ? material[0].toUpperCase()+material.slice(1) : undefined}/>
+ <Estimate key={p.path} project={p.service.endsWith("kitchen-countertops") ? "Kitchen countertops" : p.service.endsWith("bathroom-countertops") ? "Bathroom countertops" : undefined} city={p.cityName} material={material ? material[0].toUpperCase()+material.slice(1) : undefined}/>
  </Editorial>;
 }

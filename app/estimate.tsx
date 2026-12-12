@@ -77,10 +77,6 @@ export default function Estimate({ project, material, city }: Preset) {
     }
   }
   useEffect(() => {
-    if (preset) {
-      begin();
-      complete(0);
-    }
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
@@ -119,7 +115,8 @@ export default function Estimate({ project, material, city }: Preset) {
   function choose(v: string) {
     if (lock.current) return;
     lock.current = true;
-    if (step === 0) begin();
+    begin();
+    if (step === 1 && preset) complete(0);
     setAnswers((prev) => prev.map((a, i) => (i === step ? v : a)));
     complete(step);
     error("");
@@ -233,7 +230,7 @@ export default function Estimate({ project, material, city }: Preset) {
               go(step - 1);
             }}
           >
-            ← Previous question
+            ← {step === 1 && preset ? "Change project" : "Previous question"}
           </button>
         )}
         <h2 ref={heading} tabIndex={-1}>
