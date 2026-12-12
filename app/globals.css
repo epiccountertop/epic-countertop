@@ -809,3 +809,17 @@ progress::-moz-progress-bar {
 .local-estimate { margin: 20px 0 28px; }
 .local-estimate .cta { max-width: 440px; }
 .editorial #estimate { scroll-margin-top: 20px; }
+
+@media (min-width: 761px) {
+  .shell:has(> .editorial) > .hero img {
+    height: clamp(190px, 30vh, 320px);
+    object-position: center 60%;
+  }
+  .editorial:has(.local-estimate) h1 {
+    font-size: clamp(34px, 4vw, 42px);
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .editorial .local-estimate { margin-top: 14px; }
+  .editorial .local-estimate .micro { max-width: 440px; }
+}
