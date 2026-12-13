@@ -15,7 +15,7 @@ export default async function Page({
   const val = (k: string) =>
     typeof data[k] === "string" ? (data[k] as string) : undefined;
   return (
-    <div className="shell narrow">
+    <div className="shell premium-home epic-quote">
       <Header form />
       <main id="main" className="form-wrap">
         <h1 className="form-heading">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./premium-home.css";
 import { Tracking } from "../components/tracking";
 import { siteUrl } from "../lib/seo";
 export const metadata: Metadata = {

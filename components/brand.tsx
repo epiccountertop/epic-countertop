@@ -100,3 +100,13 @@ export function ProcessIcon({
     </svg>
   );
 }
+
+export function PremiumHeader() {
+  return (
+    <>
+      <div className="epic-topline">Custom countertops across Florida <span>Measurement · Fabrication · Installation</span></div>
+      <div className="epic-mobile-nav"><Header /></div>
+      <header className="epic-desktop-nav"><Link href="/" aria-label="Epic Countertop home"><Logo /></Link><nav aria-label="Main navigation"><Link href="/services">Services</Link><a href="/#materials">Materials</a><Link href="/gallery">Gallery</Link><Link href="/service-areas">Service areas</Link><Link href="/for-contractors">Contractors</Link></nav><Link className="cta" href="/free-estimate">Free Estimate <Arrow /></Link></header>
+    </>
+  );
+}

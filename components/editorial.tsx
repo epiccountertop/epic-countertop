@@ -1,6 +1,6 @@
 import ProjectHero from "./project-hero";
 import Link from "next/link";
-import { Header, Footer, Arrow } from "./brand";
+import { PremiumHeader, Footer, Arrow } from "./brand";
 import { breadcrumb, jsonLd } from "../lib/seo";
 export function Editorial({
   title,
@@ -20,8 +20,8 @@ export function Editorial({
     { label: title, path },
   ];
   return (
-    <div className={landing ? "shell home-showroom local-showroom" : "shell"}>
-      <Header />
+    <div className={landing ? "shell home-showroom local-showroom premium-home epic-inner" : "shell premium-home epic-inner epic-info"}>
+      <PremiumHeader />
       {landing && <ProjectHero path={path} />}
       <main id="main" className="editorial">
         <nav className="crumb" aria-label="Breadcrumb">
