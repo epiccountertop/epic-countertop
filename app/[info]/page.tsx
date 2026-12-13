@@ -74,8 +74,8 @@ export default async function Page({ params }: Props) {
             >
               <img
                 src={"/images/project-" + p.image + ".webp"}
-                width="270"
-                height="203"
+                width="752"
+                height="940"
                 alt={p.alt}
               />
               {p.label}

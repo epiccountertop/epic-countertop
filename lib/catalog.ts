@@ -15,7 +15,7 @@ export const projects = [
     label: "Outdoor Kitchen",
     value: "Outdoor kitchen",
     image: "outdoor",
-    alt: "A covered patio with a stone island and a built-in grill",
+    alt: "A granite countertop with a built-in grill by the pool",
   },
   {
     label: "Other Project",
