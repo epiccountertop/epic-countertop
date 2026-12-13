@@ -97,7 +97,6 @@ textarea:focus-visible {
   justify-content: center;
   gap: 11px;
   width: max-content;
-  mix-blend-mode: darken;
 }
 .logo svg:first-child {
   width: 72px;

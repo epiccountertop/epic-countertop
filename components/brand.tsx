@@ -1,12 +1,21 @@
+import { useId } from "react";
 import Link from "next/link";
 export function Logo() {
+  const filterId = "epic-matte-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const filter = "url(#" + filterId + ")";
   return (
     <span className="logo" role="img" aria-label="EPIC Countertop">
       <svg viewBox="184 90 887 670" aria-hidden="true">
-        <image href="/images/epic-original.webp" width="1254" height="1254" />
+        <defs>
+          {/* Key out the ivory matte, retaining the original teal and copper. */}
+          <filter id={filterId} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -2.55 0 2.32 0" />
+          </filter>
+        </defs>
+        <image filter={filter} href="/images/epic-original.webp" width="1254" height="1254" />
       </svg>
       <svg viewBox="158 770 945 349" aria-hidden="true">
-        <image href="/images/epic-original.webp" width="1254" height="1254" />
+        <image filter={filter} href="/images/epic-original.webp" width="1254" height="1254" />
       </svg>
     </span>
   );
