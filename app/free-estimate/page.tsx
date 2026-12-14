@@ -1,3 +1,4 @@
+import MetaFallback from "../../components/meta-fallback";
 import Estimate from "../estimate";
 import { Header, Footer } from "../../components/brand";
 import { meta } from "../../lib/seo";
@@ -16,6 +17,7 @@ export default async function Page({
     typeof data[k] === "string" ? (data[k] as string) : undefined;
   return (
     <div className="shell premium-home epic-quote">
+      <MetaFallback />
       <Header form />
       <main id="main" className="form-wrap">
         <h1 className="form-heading">

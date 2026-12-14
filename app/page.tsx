@@ -1,4 +1,4 @@
-import { HomeMetaPixel } from "../components/tracking";
+import MetaFallback from "../components/meta-fallback";
 import Showroom from "../components/showroom";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -11,27 +11,9 @@ export const metadata = { alternates: { canonical: "/" } };
 export default async function Home() {
   const requestHeaders = await headers();
   const visual = requestHeaders.get("x-epic-variant") !== "B";
-  // Never add a second PageView alongside a configured site-wide pixel.
-  const homePixelId =
-    !process.env.NEXT_PUBLIC_META_PIXEL_ID && requestHeaders.get("sec-gpc") !== "1"
-      ? process.env.EPIC_HOME_META_PIXEL_ID
-      : undefined;
   return (
     <div className="shell home-showroom premium-home">
-      {homePixelId && (
-        <>
-          <HomeMetaPixel pixelId={homePixelId} />
-          <noscript>
-            <img
-              width="1"
-              height="1"
-              style={{ display: "none" }}
-              alt=""
-              src={`https://www.facebook.com/tr?id=${encodeURIComponent(homePixelId)}&ev=PageView&noscript=1`}
-            />
-          </noscript>
-        </>
-      )}
+      <MetaFallback />
       <PremiumHeader />
       <main id="main">
         <section className="epic-hero">

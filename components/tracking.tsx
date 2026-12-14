@@ -16,6 +16,7 @@ const keys = [
   "gclid",
   "fbclid",
 ];
+const reportedLeads = new Set<string>();
 let first: Record<string, string> | undefined;
 export function attribution() {
   if (typeof window === "undefined") return {};
@@ -48,7 +49,7 @@ export function attribution() {
 }
 export const adsAllowed = () =>
   !(navigator as Navigator & { globalPrivacyControl?: boolean })
-    .globalPrivacyControl;
+    .globalPrivacyControl && !document.querySelector("[data-epic-gpc]");
 export function track(name: string, props: Record<string, unknown> = {}) {
   if (!adsAllowed()) return;
   const win = window as Tags;
@@ -62,14 +63,22 @@ export function track(name: string, props: Record<string, unknown> = {}) {
         transaction_id: props.event_id,
       });
   }
-  if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
-    const standard = name === "PageView" || name === "Lead";
-    win.fbq?.(
-      standard ? "track" : "trackCustom",
-      name,
-      {},
-      props.event_id ? { eventID: props.event_id } : undefined,
-    );
+  if (!process.env.NEXT_PUBLIC_META_PIXEL_ID || location.pathname.startsWith("/admin"))
+    return;
+  // Keep internal form steps and the secondary receipt event out of Meta.
+  try {
+    if (name === "PageView" || name === "ViewContent") {
+      win.fbq?.("track", name);
+    } else if (name === "FormStart") {
+      win.fbq?.("trackCustom", "FormStart");
+    } else if (name === "Lead" && typeof props.event_id === "string" && props.event_id) {
+      const id = props.event_id;
+      if (reportedLeads.has(id) || !win.fbq) return;
+      win.fbq("track", "Lead", {}, { eventID: id });
+      reportedLeads.add(id);
+    }
+  } catch {
+    // A blocked or failing tag must never turn a saved request into an error.
   }
 }
 function script(url: string) {
@@ -108,7 +117,7 @@ function initialize() {
     initMeta(process.env.NEXT_PUBLIC_META_PIXEL_ID);
 }
 
-function initMeta(pixelId: string, homeOnly = false) {
+function initMeta(pixelId: string) {
   const w = window as Tags;
   if (w.fbq) return;
   const f: any = function (...args: unknown[]) {
@@ -118,33 +127,26 @@ function initMeta(pixelId: string, homeOnly = false) {
   f.loaded = true;
   f.version = "2.0";
   f.push = f;
-  if (homeOnly) f.disablePushState = true;
+  // Next.js handles page changes below. Do not auto-track navigation or form clicks.
+  f.disablePushState = true;
   w.fbq = f;
   if (!w._fbq) w._fbq = f;
   script("https://connect.facebook.net/en_US/fbevents.js");
-  if (homeOnly) f("set", "autoConfig", false, pixelId);
+  f("set", "autoConfig", false, pixelId);
   f("init", pixelId);
-}
-
-// Mount only on the home page. Other routes and form events remain opt-in.
-export function HomeMetaPixel({ pixelId }: { pixelId: string }) {
-  const sent = useRef(false);
-  useEffect(() => {
-    if (sent.current || !adsAllowed() || location.pathname !== "/") return;
-    sent.current = true;
-    initMeta(pixelId, true);
-    (window as Tags).fbq("track", "PageView");
-  }, [pixelId]);
-  return null;
 }
 
 export function Tracking() {
   const path = usePathname();
+  const lastPath = useRef<string | null>(null);
   useEffect(() => {
+    if (lastPath.current === path) return;
+    lastPath.current = path;
     if (path.startsWith("/admin")) return;
     attribution();
     initialize();
     track("PageView", { page_path: path });
+    if (path === "/free-estimate") track("ViewContent");
     if (
       path === "/" ||
       path === "/free-estimate" ||
