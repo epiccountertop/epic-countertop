@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 type Tags = Window & {
   dataLayer?: unknown[];
@@ -104,20 +104,40 @@ function initialize() {
         encodeURIComponent((ga || ads)!),
     );
   }
-  if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
-    const f: any = function (...args: unknown[]) {
-      f.callMethod ? f.callMethod(...args) : f.queue.push(args);
-    };
-    f.queue = [];
-    f.loaded = true;
-    f.version = "2.0";
-    f.push = f;
-    w.fbq = f;
-    w._fbq = f;
-    script("https://connect.facebook.net/en_US/fbevents.js");
-    f("init", process.env.NEXT_PUBLIC_META_PIXEL_ID);
-  }
+  if (process.env.NEXT_PUBLIC_META_PIXEL_ID)
+    initMeta(process.env.NEXT_PUBLIC_META_PIXEL_ID);
 }
+
+function initMeta(pixelId: string, homeOnly = false) {
+  const w = window as Tags;
+  if (w.fbq) return;
+  const f: any = function (...args: unknown[]) {
+    f.callMethod ? f.callMethod(...args) : f.queue.push(args);
+  };
+  f.queue = [];
+  f.loaded = true;
+  f.version = "2.0";
+  f.push = f;
+  if (homeOnly) f.disablePushState = true;
+  w.fbq = f;
+  if (!w._fbq) w._fbq = f;
+  script("https://connect.facebook.net/en_US/fbevents.js");
+  if (homeOnly) f("set", "autoConfig", false, pixelId);
+  f("init", pixelId);
+}
+
+// Mount only on the home page. Other routes and form events remain opt-in.
+export function HomeMetaPixel({ pixelId }: { pixelId: string }) {
+  const sent = useRef(false);
+  useEffect(() => {
+    if (sent.current || !adsAllowed() || location.pathname !== "/") return;
+    sent.current = true;
+    initMeta(pixelId, true);
+    (window as Tags).fbq("track", "PageView");
+  }, [pixelId]);
+  return null;
+}
+
 export function Tracking() {
   const path = usePathname();
   useEffect(() => {
