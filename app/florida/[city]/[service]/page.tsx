@@ -1,3 +1,4 @@
+import { estimateCopy } from "../../../../lib/local-estimates";
 import { guideImage } from "../../../../lib/guide-image";
 import { pilotContent } from "../../../../lib/seo-pilot";
 import Showroom from "../../../../components/showroom";
@@ -44,18 +45,30 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
+  const copy = estimateCopy(p.city, p.service);
+  function localMeta(title: string, description: string, path: string) {
+    const tags = meta(copy?.title ?? title, copy?.description ?? description, path);
+    // A commercial headline already has its own suffix.
+    return copy?.title.includes(" | ") ? { ...tags, title: { absolute: copy.title } } : tags;
+  }
   if (candidate) {
-    const tags=meta(pilotContent[p.city+"/"+p.service].title, draftDescription(candidate),candidate.path);
-    return {...tags,openGraph:{...tags.openGraph,images:["/images/"+guideImage(candidate.service)+".webp"]},robots:{index:isReleased(candidate),follow:true}};
+    const pilot = pilotContent[p.city + "/" + p.service];
+    const tags = localMeta(pilot.title, draftDescription(candidate), candidate.path);
+    return {
+      ...tags,
+      openGraph: { ...tags.openGraph, images: ["/images/" + guideImage(candidate.service) + ".webp"] },
+      robots: { index: isReleased(candidate), follow: true },
+    };
   }
   const { title, path, a, stone } = get(p.city, p.service);
-  return meta(title, stone ? a.brief : a.note, path);
+  return localMeta(title, stone ? a.brief : a.note, path);
 }
 export default async function Page({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
   if (candidate) return <DraftSeoPage candidate={candidate} />;
   const { a, stone, path, title } = get(p.city, p.service);
+  const copy = estimateCopy(p.city, p.service);
   const related = stone ? [] : releasedPaths().filter(url => url.startsWith("/florida/" + a.slug + "/"));
   return (
     <Editorial
@@ -65,6 +78,7 @@ export default async function Page({ params }: Params) {
     >
       <p className="sub">{stone ? a.brief : a.note}</p>
       <EstimateLink />
+      {copy && <><h2>Planning your {a.name} estimate</h2><p>{copy.tip}</p></>}
       <h2>
         {stone
           ? "Planning your " + stone.name.toLowerCase() + " layout"

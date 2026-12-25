@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pages } from "../../lib/pages";
+import { additionalAreas, serviceName } from "../../lib/local-links";
 import { areas } from "../../lib/areas";
 import { services } from "../../lib/services";
 import { projects } from "../../lib/catalog";
@@ -98,6 +99,24 @@ export default async function Page({ params }: Props) {
             </Link>
           ))}
         </div>
+        {additionalAreas.length > 0 && (
+          <section className="faq" aria-labelledby="more-areas">
+            <h2 id="more-areas">More Florida communities</h2>
+            <p>Choose a city to explore countertop options for your project.</p>
+            {additionalAreas.map(({ name, pages: guides }) => (
+              <details key={name}>
+                <summary>{name}</summary>
+                <div className="links">
+                  {guides.map(guide => (
+                    <Link prefetch={false} key={guide.path} href={guide.path}>
+                      {serviceName(guide)}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </section>
+        )}
         <p>
           Working in another Florida community? The form also accepts valid
           Florida ZIP codes outside the cities listed above.

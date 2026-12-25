@@ -1,1 +1,25 @@
-{ "crons": [{ "path": "/api/jobs/deliver", "schedule": "15 13 * * *" }] }
+{
+  "crons": [
+    {
+      "path": "/api/jobs/deliver",
+      "schedule": "15 13 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/icon.png",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.png",
+      "destination": "/icon.png",
+      "permanent": true
+    }
+  ]
+}
