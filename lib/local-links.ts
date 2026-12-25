@@ -35,3 +35,40 @@ export function relatedGuides(page: SeoCandidate) {
     .sort((a, b) => rank(a.service) - rank(b.service))
     .slice(0, 3);
 }
+
+// Offer project-specific reading from the service pages, only for live guides.
+const topics: Record<string, [string, string, string[]][]> = {
+  "outdoor-kitchens": [
+    ["Outdoor kitchens and patios", "outdoor-kitchen-countertops",
+      ["altamonte-springs", "clermont", "cocoa", "deltona", "largo", "sarasota", "tarpon-springs"]],
+    ["Grill cutouts and island layouts", "bbq-island-countertops",
+      ["apopka", "celebration", "davenport", "deltona", "lake-nona", "ocoee", "winter-park", "winter-springs"]],
+    ["Pool bars and beverage stations", "poolside-countertops",
+      ["altamonte-springs", "davenport", "lake-nona"]],
+  ],
+  "quartz-countertops": [
+    ["Quartz layouts for kitchens and bars", "quartz-countertops",
+      ["fort-lauderdale", "fort-myers", "kissimmee"]],
+  ],
+  "granite-countertops": [
+    ["Granite colors, islands and backsplashes", "granite-countertops",
+      ["celebration", "deltona", "naples", "winter-garden"]],
+  ],
+  services: [
+    ["Getting ready for installation", "countertop-installation", ["clermont", "winter-garden"]],
+    ["Replacing an existing surface", "countertop-replacement", ["deltona", "mount-dora"]],
+  ],
+};
+
+export function projectTopics(section: string) {
+  return (topics[section] ?? []).map(([name, service, cities]) => {
+    const links = published
+      .filter(p => p.service === service && cities.includes(p.city))
+      .map(p => ({
+        path: p.path, city: p.cityName,
+        question: pilotContent[p.city + "/" + service].question,
+      }))
+      .sort((a, b) => a.city.localeCompare(b.city, "en"));
+    return { name, links };
+  }).filter(topic => topic.links.length > 0);
+}

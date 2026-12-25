@@ -1,3 +1,4 @@
+import ProjectGuides from "../../components/project-guides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pages } from "../../lib/pages";
@@ -54,6 +55,7 @@ export default async function Page({ params }: Props) {
             <p>{s.text}</p>
           </section>
         ))}
+        <ProjectGuides section="services" />
         <CallToAction />
       </>
     ),

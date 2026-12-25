@@ -1,3 +1,4 @@
+import ProjectGuides from "../../../components/project-guides";
 import Showroom from "../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,6 +54,7 @@ export default async function Page({ params }: Props) {
         <Link href="/service-areas">Florida service areas</Link>
       </p>
       <Estimate material={s.material} project={s.project} />
+      <ProjectGuides section={s.slug} />
       {jsonLd({
         "@context": "https://schema.org",
         "@type": "Service",
