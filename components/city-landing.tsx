@@ -6,7 +6,9 @@ import { areas, areaServices } from "../lib/areas";
 import { releasedPaths } from "../lib/seo-release";
 
 export const batchTwoCities = new Set(["lake-nona","winter-park","celebration","ocoee","lake-mary","altamonte-springs","maitland","sanford"]);
-export const priorityCities = new Set(["orlando","winter-garden","windermere","kissimmee","clermont","davenport",...batchTwoCities]);
+export const batchThreeCities = new Set(["apopka","groveland","minneola","st-cloud","oviedo","winter-springs","casselberry","longwood","mount-dora","eustis","tavares","leesburg","lakeland","deltona"]);
+export const commercialCities = new Set([...batchTwoCities,...batchThreeCities]);
+export const priorityCities = new Set(["orlando","winter-garden","windermere","kissimmee","clermont","davenport",...commercialCities]);
 // Same eligibility as the sitemap, including the two legacy pages in catalog cities.
 const publishedLocalPaths = new Set([...releasedPaths(),...areas.flatMap(a=>areaServices(a).map(s=>"/florida/"+a.slug+"/"+s))]);
 export function priorityCity(path: string) {

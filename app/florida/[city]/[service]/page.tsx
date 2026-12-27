@@ -1,4 +1,5 @@
-import { batchTwoCities, cityPhoto, priorityCity } from "../../../../components/city-landing";
+import { batchThreeCities, commercialCities, cityPhoto, priorityCity } from "../../../../components/city-landing";
+import { batchThreeDescriptions } from "../../../../lib/local-batch-three";
 import { batchTwoDescriptions } from "../../../../lib/local-batch-two";
 import { estimateCopy } from "../../../../lib/local-estimates";
 import { guideImage } from "../../../../lib/guide-image";
@@ -49,19 +50,24 @@ export async function generateMetadata({ params }: Params) {
   const candidate = draft(p.city, p.service);
   const copy = estimateCopy(p.city, p.service);
   function localMeta(title: string, description: string, path: string, published = true) {
-    const batchTwo = published && batchTwoCities.has(p.city);
-    const headline = copy?.title ?? (batchTwo ? title + " | Free Estimate" : title);
-    const summary = copy?.description ?? (batchTwo ? (batchTwoDescriptions[p.city + "/" + p.service] ?? description) : description);
+    const commercial = published && commercialCities.has(p.city);
+    const batchThree = published && batchThreeCities.has(p.city);
+    const headline = copy?.title ?? (commercial ? title + " | Free Estimate" : title);
+    const localKey = p.city + "/" + p.service;
+    const specific = copy?.description ?? (commercial ? (batchThreeDescriptions[localKey] ?? batchTwoDescriptions[localKey] ?? description) : description);
+    // Keep distinct local guidance; add a concise call to action when space permits.
+    const clean = specific.trimEnd();
+    const summary = batchThree && !copy && !/estimate|quote/i.test(clean) && clean.length <= 144 ? clean + (/[.!?]$/.test(clean) ? "" : ".") + " Request a free estimate." : specific;
     const tags = meta(headline, summary, path);
     const result = headline.includes(" | ") ? { ...tags, title: { absolute: headline } } : tags;
-    return batchTwo ? { ...result, openGraph: { ...result.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"] } } : result;
+    return commercial ? { ...result, openGraph: { ...result.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"] } } : result;
   }
   if (candidate) {
     const pilot = pilotContent[p.city + "/" + p.service];
     const tags = localMeta(pilot.title, draftDescription(candidate), candidate.path, isReleased(candidate));
     return {
       ...tags,
-      openGraph: { ...tags.openGraph, images: ["/images/" + (batchTwoCities.has(p.city) && isReleased(candidate) ? cityPhoto(candidate.service).image : guideImage(candidate.service)) + ".webp"] },
+      openGraph: { ...tags.openGraph, images: ["/images/" + (commercialCities.has(p.city) && isReleased(candidate) ? cityPhoto(candidate.service).image : guideImage(candidate.service)) + ".webp"] },
       robots: { index: isReleased(candidate), follow: true },
     };
   }
