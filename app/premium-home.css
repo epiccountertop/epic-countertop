@@ -56,3 +56,5 @@ body:has(.epic-v4-mobile){padding-bottom:calc(60px + env(safe-area-inset-bottom,
 .epic-v4-filters{gap:6px}
 .epic-v4-filters button{padding:6px 10px;font-size:13px}
 }
+
+.epic-v4-gallery:has(figure:only-child){grid-template-columns:minmax(0,420px);justify-content:center}
