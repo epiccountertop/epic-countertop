@@ -52,6 +52,7 @@ export const adsAllowed = () =>
     .globalPrivacyControl && !document.querySelector("[data-epic-gpc]");
 export function track(name: string, props: Record<string, unknown> = {}) {
   if (!adsAllowed()) return;
+  initialize();
   const win = window as Tags;
   win.dataLayer = win.dataLayer || [];
   win.dataLayer.push({ event: name, ...props });
