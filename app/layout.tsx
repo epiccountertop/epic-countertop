@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./premium-home.css";
+import { MobileContact } from "../components/visual4-contact";
 import { Tracking } from "../components/tracking";
 import { siteUrl } from "../lib/seo";
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         {children}
+        <MobileContact />
         <Tracking />
       </body>
     </html>

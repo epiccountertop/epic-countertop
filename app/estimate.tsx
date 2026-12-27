@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { questions } from "../lib/catalog";
 import { adsAllowed, attribution, track } from "../components/tracking";
 import { Arrow } from "../components/brand";
-type Preset = { project?: string; material?: string; city?: string };
+type Preset = { project?: string; material?: string; city?: string; experiment?: "A" | "B" };
 const phoneFormat = (v: string) => {
   let d = v.replace(/\D/g, "");
   if (d.length === 11 && d[0] === "1") d = d.slice(1);
@@ -31,15 +31,17 @@ const choiceHints = [
   ],
   [],
 ];
-export default function Estimate({ project, material, city }: Preset) {
+export default function Estimate({ project, material, city, experiment }: Preset) {
+  const compact = experiment === "B";
+  const experimentData = experiment ? { experiment: "visual4_form", variant: experiment } : {};
   const preset = questions[0].options.includes(project || "")
     ? project || ""
     : "";
-  const [step, go] = useState(preset ? 1 : 0),
+  const [step, go] = useState(compact ? 0 : preset ? 1 : 0),
     [answers, setAnswers] = useState([
       preset,
-      questions[1].options.includes(material || "") ? material || "" : "",
-      "",
+      questions[1].options.includes(material || "") ? material || "" : compact ? "Not sure yet" : "",
+      compact ? "Not sure yet" : "",
       "",
     ]);
   const [zip, setZip] = useState(""),
@@ -66,16 +68,19 @@ export default function Estimate({ project, material, city }: Preset) {
     timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   function begin() {
     if (!started.current) {
-      track("FormStart");
+      track("FormStart", experimentData);
       started.current = true;
     }
   }
   function complete(i: number) {
     if (!completed.current.has(i)) {
-      track("FormStepCompleted", { step: i + 1 });
+      track("FormStepCompleted", { step: i + 1, ...experimentData });
       completed.current.add(i);
     }
   }
+  useEffect(() => {
+    if (experiment) track("Visual4FormExposure", { variant: experiment });
+  }, [experiment]);
   useEffect(() => {
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -162,8 +167,14 @@ export default function Estimate({ project, material, city }: Preset) {
           r.error || "We could not save this request. Please try again.",
         );
       done(r.lead_code);
-      track("Lead", { event_id: r.event_id });
-      track("EstimateRequested", { event_id: r.event_id });
+      if (compact) complete(2);
+      track("Lead", { event_id: r.event_id, ...experimentData });
+      track("EstimateRequested", { event_id: r.event_id, ...experimentData });
+      if (experiment) track("Visual4FormConversion", { variant: experiment, event_id: r.event_id });
+      try {
+        const hv = sessionStorage.getItem("epic_v4_headline_seen");
+        if (hv === "A" || hv === "B") track("Visual4HeadlineConversion", { variant: hv, event_id: r.event_id });
+      } catch {}
     } catch (e) {
       error(
         e instanceof Error && e.name !== "TimeoutError"
@@ -175,8 +186,10 @@ export default function Estimate({ project, material, city }: Preset) {
       sent.current = false;
     }
   }
+  const visibleStep = compact ? step === 0 ? 1 : step === 4 ? 2 : 3 : step + 1;
+  const totalSteps = compact ? 3 : 6;
   const title =
-    questions[step]?.title ||
+    (compact && step === 0 ? "Tell us about your project" : compact && step === 4 ? "Location & timeline" : undefined) || questions[step]?.title ||
     (step === 4
       ? "Where is your project located?"
       : "You’re one step away from your free estimate!");
@@ -214,10 +227,10 @@ export default function Estimate({ project, material, city }: Preset) {
   return (
     <section id="estimate" className="form-card" aria-label="Free estimate">
       <div className="progress-head">
-        <strong>Step {step + 1} of 6</strong>
-        <span>{Math.round(((step + 1) * 100) / 6)}% complete</span>
+        <strong>Step {visibleStep} of {totalSteps}</strong>
+        <span>{Math.round((visibleStep * 100) / totalSteps)}% complete</span>
       </div>
-      <progress aria-label="Estimate progress" max="6" value={step + 1} />
+      <progress aria-label="Estimate progress" max={totalSteps} value={visibleStep} />
       <div className="form-inner">
         {step > 0 && (
           <button
@@ -227,16 +240,35 @@ export default function Estimate({ project, material, city }: Preset) {
             onClick={() => {
               if (lock.current) return;
               error("");
-              go(step - 1);
+              go(compact ? step === 5 ? 4 : 0 : step - 1);
             }}
           >
-            ← {step === 1 && preset ? "Change project" : "Previous question"}
+            ← {compact ? "Back" : step === 1 && preset ? "Change project" : "Previous question"}
           </button>
         )}
         <h2 ref={heading} tabIndex={-1}>
           {title}
         </h2>
-        {step < 4 ? (
+        {compact && step === 0 ? (
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            if (!questions[0].options.includes(answers[0]) || !questions[1].options.includes(answers[1])) return;
+            begin(); complete(0); go(4);
+          }}>
+            <label>What are you remodeling?
+              <select required value={answers[0]} onChange={event => { begin(); setAnswers(a => a.map((v, i) => i === 0 ? event.target.value : v)); }}>
+                <option value="" disabled>Choose your project</option>
+                {questions[0].options.map(v => <option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <label>Preferred material
+              <select required value={answers[1]} onChange={event => { begin(); setAnswers(a => a.map((v, i) => i === 1 ? event.target.value : v)); }}>
+                {questions[1].options.map(v => <option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <button className="cta">Continue <Arrow /></button>
+          </form>
+        ) : step < 4 ? (
           <>
             <p className="muted">
               {step === 0
@@ -272,8 +304,8 @@ export default function Estimate({ project, material, city }: Preset) {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (geo.zip === zip && geo.city && !checking) {
-                complete(4);
+              if (geo.zip === zip && geo.city && !checking && (!compact || questions[3].options.includes(answers[3]))) {
+                complete(compact ? 1 : 4);
                 go(5);
               }
             }}
@@ -318,9 +350,22 @@ export default function Estimate({ project, material, city }: Preset) {
                 <p className="geo-ok">✓ Service available in {geo.city}, FL</p>
               ) : null}
             </div>
+            {compact && <>
+              <label>Approximate project size
+                <select value={answers[2]} onChange={event => setAnswers(a => a.map((v, i) => i === 2 ? event.target.value : v))}>
+                  {questions[2].options.map(v => <option key={v}>{v}</option>)}
+                </select>
+              </label>
+              <label>When would you like to start?
+                <select required value={answers[3]} onChange={event => setAnswers(a => a.map((v, i) => i === 3 ? event.target.value : v))}>
+                  <option value="" disabled>Choose your timing</option>
+                  {questions[3].options.map(v => <option key={v}>{v}</option>)}
+                </select>
+              </label>
+            </>}
             <button
               className="cta"
-              disabled={checking || !geo.city || geo.zip !== zip}
+              disabled={checking || !geo.city || geo.zip !== zip || (compact && !answers[3])}
             >
               Continue <Arrow />
             </button>
