@@ -115,3 +115,65 @@ body:has(.epic-v4-mobile){padding-bottom:calc(60px + env(safe-area-inset-bottom,
 .epic-v5-receipt-actions .cta{margin:0 auto 10px;max-width:360px}
 @media(max-width:800px){.epic-v5-hero{display:flex;flex-direction:column;align-items:stretch}.epic-v5-hero .epic-hero-copy{padding:28px 20px 16px}.epic-v5-hero-media{padding:0 20px 22px}.epic-v5-hero-actions{flex-direction:column}.epic-v5-hero-actions .cta{min-width:0}.epic-v5-call{width:100%}.epic-v5-material-grid,.epic-v5-details-grid,.epic-v5-edges>div{grid-template-columns:repeat(2,minmax(0,1fr))}.epic-v5-material-grid article{padding:14px}.epic-v5-best{min-height:0}.epic-v5-details-grid h3{font-size:20px}.epic-v5-outdoor-media figcaption{margin-inline:12px}}
 @media(max-width:430px){.epic-v5-material-grid{grid-template-columns:1fr}.epic-v5-material-grid dl>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px}.epic-v5-material-grid dd{margin:0}.epic-v5-details-grid{gap:12px}.epic-v5-details-grid h3{font-size:19px}}
+
+/* Visual 5.1 — balanced editorial rhythm and responsive alignment. */
+.epic-v5-hero .epic-hero-copy{text-align:center}
+.epic-v5-hero h1{font-size:clamp(40px,4.15vw,66px);text-wrap:balance;line-height:1.08;margin-inline:auto}
+.epic-v5-hero .eyebrow{text-align:center}
+.epic-v5-hero .epic-hero-copy .sub{max-width:44ch;margin:20px auto 24px;line-height:1.55;text-wrap:pretty}
+.epic-v5-hero .epic-hero-copy .micro{text-align:center;margin:11px auto 16px}
+.epic-v5-hero-actions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;width:100%;max-width:540px;margin-inline:auto}
+.epic-v5-hero-actions .cta,.epic-v5-hero-actions .epic-v5-call{min-width:0;min-height:54px;width:100%;padding:12px 10px;font-size:14px;line-height:1.3;text-align:center;border-radius:3px;justify-content:center}
+.epic-v5-hero-actions .arrow{flex-shrink:0}
+.premium-home:has(.epic-v5-hero) .division>h2,.premium-home:has(.epic-v5-hero) .faq>h2{text-align:center;text-wrap:balance}
+.epic-v5-compare>p,.epic-v5-details>p{margin:12px auto 28px;text-align:center;max-width:68ch;text-wrap:pretty}
+.epic-v5-material-grid h3,.epic-v5-best,.epic-v5-material-grid article>a{text-align:center}
+.epic-v5-material-grid article>a{display:flex;justify-content:center;align-items:center;min-height:44px}
+.epic-v5-material-grid dl{text-align:left}
+.epic-v5-material-grid dd{overflow-wrap:anywhere}
+.epic-v5-details-grid figcaption{text-align:center;padding:14px 4px 18px}
+.epic-v5-details-grid h3,.epic-v4-benefit-grid h3{text-wrap:balance}
+.epic-v5-details-grid p{text-wrap:pretty}
+.epic-v5-edges{text-align:center}
+.epic-v5-edges>div>span{padding:8px 4px;min-width:0}
+.epic-v5-details>.cta{margin-inline:auto}
+.premium-home:has(.epic-v5-hero) .project{text-align:center}
+.premium-home:has(.epic-v5-hero) .project>span{justify-content:center;align-items:center;min-height:54px;text-align:center;line-height:1.3}
+.premium-home:has(.epic-v5-hero) .project>span>.arrow{flex-shrink:0;padding:0;min-height:0}
+.premium-home:has(.epic-v5-hero) .stone h3,.premium-home:has(.epic-v5-hero) .stone p{text-align:center}
+.premium-home:has(.epic-v5-hero) .stone .stone-cta{justify-content:center;gap:5px;text-align:center;line-height:1.3}
+.premium-home:has(.epic-v5-hero) .epic-v4-gallery figcaption{justify-content:center;text-align:center}
+.premium-home:has(.epic-v5-hero) .epic-v4-benefit-grid article{text-align:center}
+.premium-home:has(.epic-v5-hero) .epic-v4-contact-footer{justify-content:center;margin:10px auto}
+.premium-home:has(.epic-v5-hero) .epic-outdoor>div{text-align:center}
+.premium-home:has(.epic-v5-hero) .epic-outdoor>div .cta{margin-inline:auto;max-width:400px}
+.premium-home:has(.epic-v5-hero) .epic-final{text-align:center}
+.premium-home:has(.epic-v5-hero) .epic-final h2{text-wrap:balance}
+@media(min-width:801px) and (max-width:1100px){
+  .epic-v5-hero-actions{grid-template-columns:1fr;max-width:350px}
+  .epic-v5-material-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .epic-v5-hero .epic-hero-copy{padding:28px 20px 18px}
+  .epic-v5-hero h1{font-size:clamp(34px,8.5vw,52px)}
+  .epic-v5-hero .epic-hero-copy .sub{font-size:16px;line-height:1.5;margin:16px auto 20px}
+  .epic-v5-hero-actions{grid-template-columns:1fr;max-width:420px}
+  .epic-v5-hero-actions .cta,.epic-v5-hero-actions .epic-v5-call{font-size:15px}
+  .epic-v5-hero-media{max-width:640px;width:100%;margin-inline:auto}
+  .epic-v5-compare>p,.epic-v5-details>p{margin:10px auto 22px}
+  .premium-home:has(.epic-v5-hero) .epic-final{gap:20px;margin:24px 0 40px}
+  .epic-city-page .city-hero-copy{text-align:center}
+  .epic-city-page .city-hero-copy .cta{max-width:420px;margin-inline:auto}
+  .epic-city-page .city-hero-copy .micro{text-align:center;margin-inline:auto}
+  .epic-city-page .city-project-nav{justify-content:center;text-align:center}
+}
+@media(max-width:430px){
+  .epic-v5-material-grid article{padding:18px}
+  .epic-v5-material-grid dl>div{grid-template-columns:minmax(76px,30%) minmax(0,1fr);gap:10px}
+  .epic-v5-details-grid figcaption{padding-inline:0}
+  .epic-v5-details-grid h3{font-size:18px;line-height:1.25}
+  .epic-v5-details-grid p{font-size:13px;text-wrap:pretty}
+  .epic-v5-edges>div{gap:12px}
+  .premium-home:has(.epic-v5-hero) .project>span{font-size:13px}
+  .premium-home:has(.epic-v5-hero) .stone .stone-cta{font-size:12px;padding:10px 6px}
+}
