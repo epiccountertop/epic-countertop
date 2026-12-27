@@ -11,6 +11,9 @@ function PhoneLink({ location, label }: { location: string; label: string }) {
 function TextLink({ location, label }: { location: string; label: string }) {
   return <a href={"sms:" + phone} onClick={() => track("ClickSMS", { location })}>{label}</a>;
 }
+export function HeroCall() {
+  return <a className="epic-v5-call" href={"tel:" + phone} onClick={() => track("ClickPhone", { location: "home_hero" })}>Call (407) 694-7743</a>;
+}
 export function ContactLinks({ location }: { location: "header" | "footer" | "city_hero" }) {
   return <div className={"epic-v4-contact-links epic-v4-contact-" + location}><PhoneLink label="(407) 694-7743" location={location} /><TextLink label="Text Us" location={location} /></div>;
 }

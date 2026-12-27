@@ -219,6 +219,10 @@ export default function Estimate({ project, material, city, experiment }: Preset
             </div>
           ))}
         </dl>
+        <div className="epic-v5-receipt-actions">
+          <a className="cta" href={"sms:+14076947743?body=" + encodeURIComponent(["Hi EPIC Countertop, I have submitted estimate request " + receipt + ".", "Project: " + answers[0], "Material: " + answers[1], "Size: " + answers[2], "Timeline: " + answers[3], "ZIP: " + zip].join("\n"))} onClick={() => track("ClickSMS", { location: "estimate_receipt" })}>Text My Request <Arrow /></a>
+          <p className="micro">Your request is already saved. Texting is optional and opens your messaging app.</p>
+        </div>
         <a href="/" className="text-link">
           Return home
         </a>
