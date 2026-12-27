@@ -1,0 +1,43 @@
+.epic-service-page .service-crumb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:12px clamp(20px,5vw,72px);font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.epic-service-page .service-hero{display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);background:#eee9dd;min-height:clamp(460px,42vw,630px)}
+.epic-service-page .service-hero-copy{align-self:center;padding:clamp(30px,5vw,76px)}
+.epic-service-page .service-hero-copy h1{font-size:clamp(40px,4.4vw,66px);line-height:1.06;overflow-wrap:anywhere}
+.epic-service-page .service-hero-copy .sub{font-size:clamp(16px,1.5vw,20px);margin:18px 0 24px;max-width:50ch}
+.epic-service-page .service-hero-copy .cta{max-width:360px}
+.epic-service-page .service-micro{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.epic-service-page .service-hero-media{position:relative;overflow:hidden;min-height:100%}
+.epic-service-page .service-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+.epic-service-page .service-hero-media small{position:absolute;bottom:12px;right:12px;padding:5px 8px;background:#faf8f3e8;color:#173c40;font-size:11px}
+.epic-service-page .service-benefits{background:#173c40;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,4vw,60px);padding:18px 20px;text-align:center;font-size:14px}
+.epic-service-page .service-body{max-width:1280px;margin:auto;padding:0 clamp(20px,5vw,64px);min-width:0}
+.epic-service-page .service-section,.epic-service-page .service-process{padding:clamp(34px,5vw,68px) 0;border-bottom:1px solid var(--line)}
+.epic-service-page .service-section h2,.epic-service-page .service-process h2,.epic-service-page .service-estimate-section h2{margin:0 0 22px;font-size:clamp(29px,3.4vw,44px)}
+.epic-service-page .service-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.epic-service-page .service-details article{background:#fff;padding:clamp(18px,2.4vw,30px);border:1px solid var(--line);min-width:0}
+.epic-service-page .service-details h3{font-family:Georgia,serif;font-size:23px;font-weight:400;line-height:1.2;margin:0 0 12px}
+.epic-service-page .service-details article svg{margin-bottom:12px}
+.epic-service-page .service-details article p{margin:0;font-size:15px;line-height:1.65;color:#35514f}
+.epic-service-page .service-estimate-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start;gap:clamp(20px,5vw,62px);background:#e9e4d8;padding:clamp(20px,4vw,56px);margin:42px 0}
+.epic-service-page .service-estimate-section>div{align-self:center}
+.epic-service-page .service-estimate-section ul{padding-left:20px}
+.epic-service-page .service-estimate-section .form-card{width:100%;margin:0;min-width:0}
+.epic-service-page .service-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.epic-service-page .service-related a{display:block;min-width:0;text-decoration:none}
+.epic-service-page .service-related img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 65%;display:block}
+.epic-service-page .service-related span{display:flex;gap:6px;justify-content:space-between;padding:9px 0;font-size:15px}
+.epic-service-page .service-local-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:18px}
+.epic-service-page .service-local-links a{border:1px solid var(--line);background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:14px}
+.epic-service-page .faq{margin:34px 0}
+@media(max-width:800px){
+.epic-service-page .service-hero{display:flex;flex-direction:column;min-height:0}
+.epic-service-page .service-hero-copy{padding:28px 22px 30px;align-self:stretch}
+.epic-service-page .service-hero-copy h1{font-size:clamp(35px,8.5vw,50px)}
+.epic-service-page .service-hero-copy .cta{max-width:none}
+.epic-service-page .service-hero-media{min-height:0;aspect-ratio:16/10}
+.epic-service-page .service-benefits{font-size:12px;gap:8px 15px}
+.epic-service-page .service-details,.epic-service-page .service-estimate-section{grid-template-columns:1fr}
+.epic-service-page .service-estimate-section{padding:20px 14px;margin:28px 0}
+.epic-service-page .service-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+.epic-service-page .service-local-links{grid-template-columns:1fr}
+}
+@media(max-width:400px){.epic-service-page .service-estimate-section{padding:16px 8px}.epic-service-page .service-body{padding:0 16px}}

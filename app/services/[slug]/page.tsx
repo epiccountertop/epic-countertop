@@ -1,67 +1,90 @@
-import ProjectGuides from "../../../components/project-guides";
-import Showroom from "../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "../../../lib/services";
 import { areas } from "../../../lib/areas";
-import { meta, jsonLd } from "../../../lib/seo";
-import { Editorial, EstimateLink, Faq } from "../../../components/editorial";
+import { serviceProfiles } from "../../../lib/service-profiles";
+import { meta, jsonLd, breadcrumb, siteUrl } from "../../../lib/seo";
+import { Faq } from "../../../components/editorial";
+import { Arrow, Footer, PremiumHeader, ProcessIcon } from "../../../components/brand";
+import ProjectGuides from "../../../components/project-guides";
 import Estimate from "../../estimate";
+import "./service.css";
+
 type Props = { params: Promise<{ slug: string }> };
-const get = (slug: string) =>
-  services.find((s) => s.slug === slug) || notFound();
+const get = (slug: string) => services.find(s => s.slug === slug) || notFound();
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return services.map(s => ({ slug: s.slug }));
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const s = get(slug);
-  return meta(s.title, s.text, "/services/" + slug);
+  const p = serviceProfiles[slug];
+  const path = "/services/" + slug;
+  const data = meta(p?.title ?? s.title, p?.description ?? s.text, path);
+  return { ...data, openGraph: { ...data.openGraph, images: ["/images/" + p.image + ".webp"] } };
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   const s = get(slug);
+  const p = serviceProfiles[slug] || notFound();
+  const path = "/services/" + slug;
+  const crumbs = [{ label: "Home", path: "/" }, { label: "Services", path: "/services" }, { label: s.title, path }];
+  const localAreas = (s.material ? areas.filter(a => a.material === s.material) : areas).slice(0, 4);
+  const related = p.related.map(key => services.find(item => item.slug === key)).filter((item): item is (typeof services)[number] => !!item);
   return (
-    <Editorial
-      title={s.title}
-      path={"/services/" + slug}
-      parents={[{ label: "Services", path: "/services" }]}
-    >
-      <p className="sub">{s.text}</p>
-      <EstimateLink />
-      {slug === "outdoor-kitchens" ? (
-        <section className="division">
-          <h2>Plan your grill island</h2>
-          <p>Sketch the grill, sink and refrigerator on the same plan. Mark where you want to set down a tray, prepare food and serve guests. For a bar, show the seating side and the desired overhang.</p>
-          <h2>Covered lanai or open patio?</h2>
-          <p>Tell us which surfaces get direct sun or rain. We can compare granite and other stone options for your setting and check the specific product’s outdoor rating before you commit.</p>
-          <h2>What to have ready</h2>
-          <p>Start with your ZIP code and approximate counter size. For the follow-up, gather photos of the base and model numbers for built-in appliances so we can review the cutouts.</p>
-          <a className="cta" href="#estimate">Get My Outdoor Estimate</a>
+    <div className="shell premium-home epic-service-page">
+      <PremiumHeader />
+      <main id="main">
+        <nav className="service-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/services">Services</Link><span aria-hidden="true">/</span><span aria-current="page">{s.title}</span></nav>
+        <section className="service-hero">
+          <div className="service-hero-copy">
+            <p className="eyebrow">Florida countertop specialists</p>
+            <h1>{s.title}</h1>
+            <p className="sub">{p.intro}</p>
+            <a className="cta" href="#estimate">Get My Free Estimate <Arrow /></a>
+            <p className="service-micro">Free estimate · No obligation</p>
+          </div>
+          <div className="service-hero-media"><img src={"/images/" + p.image + ".webp"} alt={p.alt} width={p.imageWidth ?? 896} height={p.imageHeight ?? 1152} fetchPriority="high" /><small>Design inspiration</small></div>
         </section>
-      ) : <Showroom local />}
-      <Faq items={[{ q: s.q, a: s.a }]} />
-      <p className="links">
-        {areas
-          .filter((a) => a.material === s.material)
-          .slice(0, 3)
-          .map((a) => (
-            <Link key={a.slug} href={"/florida/" + a.slug + "/" + s.slug}>
-              {s.title} in {a.name}
-            </Link>
-          ))}
-        <Link href="/service-areas">Florida service areas</Link>
-      </p>
-      <Estimate material={s.material} project={s.project} />
-      <ProjectGuides section={s.slug} />
-      {jsonLd({
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: s.title,
-        provider: { "@type": "Organization", name: "EPIC Countertop" },
-        areaServed: "Florida",
-      })}
-    </Editorial>
+        <div className="service-benefits">{p.benefits.map(benefit => <span key={benefit}>{benefit}</span>)}</div>
+        <div className="service-body">
+          <section className="service-section">
+            <h2>Plan your {s.project ? "space" : s.material?.toLowerCase() + " project"}</h2>
+            <div className="service-details">{p.details.map(detail => <article key={detail.title}><h3>{detail.title}</h3><p>{detail.text}</p></article>)}</div>
+          </section>
+          <section className="service-process">
+            <h2>From measurement to installation</h2>
+            <div className="service-details">
+              <article><ProcessIcon kind="Measure" /><h3>Measure</h3><p>Share your ZIP code, approximate dimensions and photos or cabinet plans. Final dimensions are confirmed before fabrication.</p></article>
+              <article><ProcessIcon kind="Fabricate" /><h3>Fabricate</h3><p>Review the slab, edge details, seam layout and fixture specifications before the countertop is cut.</p></article>
+              <article><ProcessIcon kind="Install" /><h3>Install</h3><p>Coordinate jobsite access and cabinet readiness so the finished surface can be installed according to the agreed scope.</p></article>
+            </div>
+          </section>
+          <section className="service-estimate-section" aria-labelledby="service-estimate-title">
+            <div><h2 id="service-estimate-title">Get a free estimate</h2><p>Tell us what you’re planning. We’ll use your project details to discuss materials, scope and availability.</p><ul><li>Project ZIP code</li><li>Preferred material or style</li><li>Approximate countertop size</li></ul></div>
+            <Estimate material={s.material} project={s.project} />
+          </section>
+          <Faq items={[{ q: s.q, a: s.a }, ...p.faq]} />
+          <section className="service-section">
+            <h2>Explore related options</h2>
+            <div className="service-related">{related.map(item => {
+              const profile = serviceProfiles[item.slug];
+              return <Link key={item.slug} href={"/services/" + item.slug}><img src={"/images/" + profile.image + ".webp"} loading="lazy" width={profile.imageWidth ?? 896} height={profile.imageHeight ?? 1152} alt={profile.alt}/><span>{item.title} <Arrow /></span></Link>;
+            })}</div>
+          </section>
+          <section className="service-section service-locations">
+            <h2>Countertop service areas in Florida</h2>
+            <p>Explore our local countertop guides or check availability for your project ZIP code.</p>
+            <div className="service-local-links">{localAreas.map(a => <Link key={a.slug} href={"/florida/" + a.slug + "/" + (s.material ? slug : "countertops")}>{s.material ? s.material + " countertops" : "Countertops"} in {a.name} <Arrow /></Link>)}<Link href="/service-areas">See all Florida service areas <Arrow /></Link></div>
+          </section>
+          <ProjectGuides section={s.slug} />
+          <section className="epic-final"><div><h2>Ready to plan your countertop?</h2><p>Start with a free estimate for your Florida home.</p></div><a className="cta" href="#estimate">Get My Free Estimate <Arrow /></a></section>
+        </div>
+      </main>
+      <Footer />
+      {breadcrumb(crumbs)}
+      {jsonLd({ "@context": "https://schema.org", "@type": "Service", name: s.title, description: p.description, url: siteUrl() + path, provider: { "@type": "Organization", name: "EPIC Countertop", url: siteUrl() }, areaServed: { "@type": "State", name: "Florida" } })}
+    </div>
   );
 }
