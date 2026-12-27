@@ -2,13 +2,18 @@ import Link from "next/link";
 import { Arrow, Footer, PremiumHeader } from "./brand";
 import { ContactLinks } from "./visual4-contact";
 import { breadcrumb } from "../lib/seo";
+import { areas, areaServices } from "../lib/areas";
+import { releasedPaths } from "../lib/seo-release";
 
-export const priorityCities = new Set(["orlando","winter-garden","windermere","kissimmee","clermont","davenport"]);
+export const batchTwoCities = new Set(["lake-nona","winter-park","celebration","ocoee","lake-mary","altamonte-springs","maitland","sanford"]);
+export const priorityCities = new Set(["orlando","winter-garden","windermere","kissimmee","clermont","davenport",...batchTwoCities]);
+// Same eligibility as the sitemap, including the two legacy pages in catalog cities.
+const publishedLocalPaths = new Set([...releasedPaths(),...areas.flatMap(a=>areaServices(a).map(s=>"/florida/"+a.slug+"/"+s))]);
 export function priorityCity(path: string) {
   const parts = path.split("/");
   return parts[1] === "florida" && priorityCities.has(parts[2]);
 }
-function photo(service: string): { image: string; alt: string; w: number; h: number } {
+export function cityPhoto(service: string): { image: string; alt: string; w: number; h: number } {
   if (service === "poolside-countertops") return {image:"epic-pool-1280",alt:"Stone serving counter beside a pool",w:1280,h:720};
   if (service === "bbq-island-countertops") return {image:"epic-grill-1280",alt:"Stone outdoor kitchen island with a built-in grill",w:1280,h:720};
   if (service.includes("outdoor")) return {image:"visual3-outdoor-alt",alt:"Stone countertop and grill on a covered Florida-style patio",w:896,h:1152};
@@ -21,8 +26,8 @@ function photo(service: string): { image: string; alt: string; w: number; h: num
 }
 export function CityLanding({title,path,intro,items,children}:{title:string;path:string;intro:string;items:{label:string;path:string}[];children:React.ReactNode}) {
   const [, , city, service] = path.split("/");
-  const p=photo(service);
-  const links=[["countertops","All countertops"],["kitchen-countertops","Kitchen"],["bathroom-countertops","Bathroom"],["outdoor-kitchen-countertops","Outdoor & BBQ"],["countertop-replacement","Replacement"]].filter(([slug])=>slug!==service);
+  const p=cityPhoto(service);
+  const links=[["countertops","All countertops"],["kitchen-countertops","Kitchen"],["bathroom-countertops","Bathroom"],["outdoor-kitchen-countertops","Outdoor & BBQ"],["countertop-replacement","Replacement"],["countertop-installation","Installation"],["granite-countertops","Granite"],["quartz-countertops","Quartz"],["marble-countertops","Marble"],["quartzite-countertops","Quartzite"],["bbq-island-countertops","BBQ islands"],["poolside-countertops","Poolside"]].filter(([slug])=>slug!==service && publishedLocalPaths.has("/florida/"+city+"/"+slug)).slice(0,6);
   return <div className="shell home-showroom local-showroom premium-home epic-inner epic-city-page">
     <PremiumHeader />
     <main id="main">
@@ -31,7 +36,7 @@ export function CityLanding({title,path,intro,items,children}:{title:string;path
         <div className="city-hero-copy">
           <h1>{title}</h1>
           <p className="city-lead">{intro}</p>
-          <p className="city-value">Plan your countertop project, compare material options, and get an estimate for your home.</p>
+          <p className="city-value">{service.includes("bathroom") ? "Compare vanity materials, sink openings and edge details for your bathroom remodel." : service.includes("outdoor") || service.includes("bbq") || service.includes("poolside") ? "Plan the serving space, stone selection and cutouts for your outdoor project." : service.includes("replacement") ? "Review your existing cabinets, removal scope and material options for your countertop replacement." : service.includes("installation") ? "Plan measurement, fabrication and fit around your cabinets and appliance layout." : "Compare countertop materials, edge profiles and layouts for your home."}</p>
           <a href="#estimate" className="cta">Get My Free Estimate <Arrow /></a>
           <p className="micro">No obligation. Service availability confirmed by ZIP code.</p>
           <ContactLinks location="city_hero" />
@@ -39,7 +44,7 @@ export function CityLanding({title,path,intro,items,children}:{title:string;path
         <figure className="city-hero-media"><img src={"/images/"+p.image+".webp"} alt={p.alt} width={p.w} height={p.h} fetchPriority="high" /><figcaption>Design inspiration</figcaption></figure>
       </section>
       <div className="epic-service-strip"><span>Measurement</span><span>Fabrication</span><span>Installation</span></div>
-      <nav className="city-project-nav" aria-label="Explore local countertop services">{links.map(([slug,label])=><Link key={slug} href={"/florida/"+city+"/"+slug}>{label} <Arrow /></Link>)}</nav>
+      {links.length>0 && <nav className="city-project-nav" aria-label="Explore local countertop services">{links.map(([slug,label])=><Link key={slug} href={"/florida/"+city+"/"+slug}>{label} <Arrow /></Link>)}</nav>}
       <article className="editorial">{children}</article>
     </main>
     <Footer />
