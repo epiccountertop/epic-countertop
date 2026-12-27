@@ -40,7 +40,7 @@ export function relatedGuides(page: SeoCandidate) {
 const topics: Record<string, [string, string, string[]][]> = {
   "outdoor-kitchens": [
     ["Outdoor kitchens and patios", "outdoor-kitchen-countertops",
-      ["altamonte-springs", "clermont", "cocoa", "deltona", "largo", "sarasota", "tarpon-springs"]],
+      ["altamonte-springs", "bradenton", "clearwater", "clermont", "cocoa", "cocoa-beach", "deltona", "largo", "palm-harbor", "safety-harbor", "sarasota", "tarpon-springs", "titusville"]],
     ["Grill cutouts and island layouts", "bbq-island-countertops",
       ["apopka", "celebration", "davenport", "deltona", "lake-nona", "ocoee", "winter-park", "winter-springs"]],
     ["Pool bars and beverage stations", "poolside-countertops",
@@ -55,8 +55,9 @@ const topics: Record<string, [string, string, string[]][]> = {
       ["celebration", "deltona", "naples", "winter-garden"]],
   ],
   services: [
-    ["Getting ready for installation", "countertop-installation", ["clermont", "winter-garden"]],
-    ["Replacing an existing surface", "countertop-replacement", ["deltona", "mount-dora"]],
+    ["Getting ready for installation", "countertop-installation", ["apopka", "clermont", "davenport", "kissimmee", "lake-nona", "orlando", "windermere", "winter-garden"]],
+    ["Replacing an existing surface", "countertop-replacement", ["deltona", "mount-dora", "orlando", "winter-garden"]],
+    ["Replacing a surface with quartz", "quartz-countertop-replacement", ["kissimmee"]],
   ],
 };
 
