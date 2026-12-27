@@ -46,7 +46,7 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  {outdoor ? <p><a className="cta" href="#estimate">Get My Outdoor Estimate</a></p> : <Showroom local />}
       {!guide&&<Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>}
  <h2>More countertop options in {p.cityName}</h2>
- <p className="links">{outdoor && <Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ islands</Link>}{guide&&material&&<Link href={"/services/"+material+"-countertops"}>{material==="quartz"?"Quartz":"Granite"} material guide</Link>}
+ <p className="links">{p.service.endsWith("kitchen-countertops") && !outdoor && <Link href="/services/kitchen-countertops">Kitchen countertop services</Link>}{p.service.endsWith("bathroom-countertops") && <Link href="/services/bathroom-countertops">Bathroom countertop services</Link>}{outdoor && <Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ islands</Link>}{guide&&material&&<Link href={"/services/"+material+"-countertops"}>{material==="quartz"?"Quartz":"Granite"} material guide</Link>}
  {siblings.map(sibling => (
    <Link key={sibling.path} href={sibling.path}>{serviceName(sibling)} in {sibling.cityName}</Link>
  ))}
