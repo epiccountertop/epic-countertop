@@ -11,6 +11,7 @@ import { Editorial, EstimateLink, Faq } from "./editorial";
 import Estimate from "../app/estimate";
 import { materials, type SeoCandidate } from "../lib/seo-engine";
 import { pilotContent } from "../lib/seo-pilot";
+import { isReleased } from "../lib/seo-release";
 import { areas, areaServices } from "../lib/areas";
 const guidance: Record<string,string> = {
  quartz: "Compare full slab patterns and avoid direct contact with hot cookware. Confirm the manufacturer's care instructions.",
@@ -44,9 +45,11 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  <h2>Choose your countertop material</h2><p>{outdoor ? "Describe sun, rain and splash exposure. Check that the exact slab, finish and care products are rated for outdoor use with the supplier. A roof alone does not establish suitability." : material ? guidance[material] : "Compare quartz, granite, marble and quartzite based on maintenance, appearance and intended use."}</p>
  <h2>What affects your estimate?</h2><p>Slab selection, dimensions, edge details, cutouts, access and installation requirements affect the final quote.</p>
  {outdoor ? <p><a className="cta" href="#estimate">Get My Outdoor Estimate</a></p> : <Showroom local />}
-      {!guide&&<Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice}]}/>}
+      {!guide&&<Faq items={[{q:"Can I request an estimate in "+p.cityName+"?",a:"Submit the project ZIP code so our team can confirm service availability."},{q:pilot?.question ?? "What should I prepare?",a:pilot?.answer ?? advice},...(copy?.question && copy.answer ? [{q:copy.question,a:copy.answer}] : [])]}/>}
+ {guide && copy?.question && copy.answer && <Faq items={[{q:copy.question,a:copy.answer}]}/>}
+ {!guide && copy?.question && isReleased(p) && jsonLd({"@context":"https://schema.org","@type":"Service",name:pilot?.title ?? p.title,description:copy.description,url:siteUrl()+p.path,provider:{"@type":"Organization",name:"EPIC Countertop",url:siteUrl()},areaServed:{"@type":"Place",name:p.cityName+", Florida"}})}
  <h2>More countertop options in {p.cityName}</h2>
- <p className="links">{p.service.endsWith("kitchen-countertops") && !outdoor && <Link href="/services/kitchen-countertops">Kitchen countertop services</Link>}{p.service.endsWith("bathroom-countertops") && <Link href="/services/bathroom-countertops">Bathroom countertop services</Link>}{outdoor && <Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ islands</Link>}{guide&&material&&<Link href={"/services/"+material+"-countertops"}>{material==="quartz"?"Quartz":"Granite"} material guide</Link>}
+ <p className="links">{p.service.endsWith("kitchen-countertops") && !outdoor && <Link href="/services/kitchen-countertops">Kitchen countertop services</Link>}{p.service.endsWith("bathroom-countertops") && <Link href="/services/bathroom-countertops">Bathroom countertop services</Link>}{outdoor && <Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ islands</Link>}{(guide || copy?.question) && material && <Link href={"/services/"+material+"-countertops"}>{material[0].toUpperCase()+material.slice(1)} material guide</Link>}
  {siblings.map(sibling => (
    <Link key={sibling.path} href={sibling.path}>{serviceName(sibling)} in {sibling.cityName}</Link>
  ))}
