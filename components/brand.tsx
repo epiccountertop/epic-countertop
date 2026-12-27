@@ -61,7 +61,6 @@ export function Footer() {
         <Link href="/contact">Contact</Link>
         <Link href="/privacy-policy">Privacy Policy</Link>
         <Link href="/terms-of-service">Terms of Service</Link>
-        <Link href="/admin">Admin</Link>
       </nav>
     </footer>
   );
