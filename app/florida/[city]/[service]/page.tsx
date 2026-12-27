@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: Params) {
     const localKey = p.city + "/" + p.service;
     const specific = copy?.description ?? (commercial ? (batchThreeDescriptions[localKey] ?? batchTwoDescriptions[localKey] ?? description) : description);
     // Keep distinct local guidance; add a concise call to action when space permits.
-    const summary = batchThree && !copy && !/estimate|quote/i.test(specific) && specific.length <= 144 ? specific.trimEnd().replace(/[^.!?]$/, "const summary = copy?.description ?? (batchTwo ? (batchTwoDescriptions[p.city + "/" + p.service] ?? description) : description);.") + " Request a free estimate." : specific;
+    const clean = specific.trimEnd();
+    const summary = batchThree && !copy && !/estimate|quote/i.test(clean) && clean.length <= 144 ? clean + (/[.!?]$/.test(clean) ? "" : ".") + " Request a free estimate." : specific;
     const tags = meta(headline, summary, path);
     const result = headline.includes(" | ") ? { ...tags, title: { absolute: headline } } : tags;
     return commercial ? { ...result, openGraph: { ...result.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"] } } : result;
