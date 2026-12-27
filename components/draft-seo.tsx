@@ -1,3 +1,4 @@
+import { priorityCity } from "./city-landing";
 import {phaseTwo} from "../lib/phase-two";
 import {jsonLd,siteUrl} from "../lib/seo";
 import {guideImage} from "../lib/guide-image";
@@ -31,9 +32,9 @@ export function DraftSeoPage({candidate:p}:{candidate:SeoCandidate}) {
  const siblings = relatedGuides(p);
  const copy = estimateCopy(p.city, p.service);
  const advice = p.service.includes("bathroom") ? "Measure vanity depth and confirm sink and faucet specifications." : p.service.includes("kitchen") ? "Bring cabinet plans, appliance specifications and island dimensions." : p.service.includes("replacement") ? "Photograph existing cabinets, backsplash and plumbing before discussing removal." : p.service.includes("installation") ? "Confirm cabinet readiness, access and sink specifications before scheduling measurement." : "Prepare approximate dimensions, preferred colors and photos of the project.";
- return <Editorial title={pilot?.title ?? p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
- <p className="sub">{copy?.tip ?? pilot?.intro ?? draftDescription(p)}</p>
- <EstimateLink />
+ const cityIntro = priorityCity(p.path) && isReleased(p) ? (copy?.tip ?? pilot?.intro ?? draftDescription(p)) : undefined;
+ return <Editorial cityIntro={cityIntro} title={pilot?.title ?? p.title} path={p.path} parents={[{label:"Service areas",path:"/service-areas"}]}>
+ {!cityIntro && <><p className="sub">{copy?.tip ?? pilot?.intro ?? draftDescription(p)}</p><EstimateLink /></>}
  {guide ? <>
  <h2>{guide.advice}</h2>
  {copy && <p>{guide.intro}</p>}

@@ -1,4 +1,5 @@
 import ProjectHero from "./project-hero";
+import { CityLanding } from "./city-landing";
 import Link from "next/link";
 import { PremiumHeader, Footer, Arrow } from "./brand";
 import { breadcrumb, jsonLd } from "../lib/seo";
@@ -7,11 +8,13 @@ export function Editorial({
   path,
   parents = [],
   children,
+  cityIntro,
 }: {
   title: string;
   path: string;
   parents?: { label: string; path: string }[];
   children: React.ReactNode;
+  cityIntro?: string;
 }) {
   const landing = path.startsWith("/florida/") || path.startsWith("/services/");
   const items = [
@@ -19,6 +22,7 @@ export function Editorial({
     ...parents,
     { label: title, path },
   ];
+  if (cityIntro) return <CityLanding title={title} path={path} intro={cityIntro} items={items}>{children}</CityLanding>;
   return (
     <div className={landing ? "shell home-showroom local-showroom premium-home epic-inner" : "shell premium-home epic-inner epic-info"}>
       <PremiumHeader />

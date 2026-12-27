@@ -1,3 +1,4 @@
+import { priorityCity } from "../../../../components/city-landing";
 import { estimateCopy } from "../../../../lib/local-estimates";
 import { guideImage } from "../../../../lib/guide-image";
 import { pilotContent } from "../../../../lib/seo-pilot";
@@ -70,14 +71,15 @@ export default async function Page({ params }: Params) {
   const { a, stone, path, title } = get(p.city, p.service);
   const copy = estimateCopy(p.city, p.service);
   const related = stone ? [] : releasedPaths().filter(url => url.startsWith("/florida/" + a.slug + "/"));
+  const cityIntro = priorityCity(path) ? (stone ? a.brief : a.note) : undefined;
   return (
     <Editorial
+      cityIntro={cityIntro}
       path={path}
       title={title}
       parents={[{ label: "Service areas", path: "/service-areas" }]}
     >
-      <p className="sub">{stone ? a.brief : a.note}</p>
-      <EstimateLink />
+      {!cityIntro && <><p className="sub">{stone ? a.brief : a.note}</p><EstimateLink /></>}
       {copy && <><h2>Planning your {a.name} estimate</h2><p>{copy.tip}</p></>}
       <h2>
         {stone
