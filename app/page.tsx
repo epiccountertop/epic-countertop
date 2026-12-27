@@ -18,7 +18,7 @@ export default async function Home() {
       <main id="main">
         <section className="epic-hero">
           <div className="epic-hero-copy"><p className="eyebrow">Florida countertop specialists</p><h1>Beautiful stone.<br/>Built for your home.</h1><p className="sub">Custom quartz, granite and natural stone countertops. From measurement to installation, we bring your vision to life.</p>{visual ? <><Link href="/free-estimate" className="cta">Get My Free Estimate <Arrow /></Link><p className="micro">Free estimate · No obligation</p><a className="epic-text-link" href="#projects">Explore your options ↓</a></> : <Estimate />}</div>
-          <div className="epic-hero-image epic-visual3-hero"><img src="/images/visual3-hero.webp" width="896" height="1152" fetchPriority="high" alt="Bright kitchen design inspiration with a white waterfall stone island, warm wood cabinetry and pendant lighting" /></div>
+          <div className="epic-hero-image epic-visual3-hero"><img src="/images/hero-classic-kitchen.webp" width="896" height="1152" fetchPriority="high" alt="White residential kitchen with light stone countertops, stainless steel appliances and natural daylight" /></div>
         </section>
         <div className="epic-service-strip"><span>Custom stone surfaces</span><span>Precise measurement</span><span>Professional installation</span></div>
         <div className="inset">
