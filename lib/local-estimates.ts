@@ -1,6 +1,7 @@
 // Additional estimate guidance for existing local pages. Publication eligibility
 // stays with the area catalog and release manifest.
-type EstimateCopy = { title: string; description: string; tip: string };
+import { priorityEstimateCopy } from "./local-priority";
+type EstimateCopy = { title: string; description: string; tip: string; question?: string; answer?: string };
 
 const byLocation: Record<string, EstimateCopy> = {
   "maitland/countertop-replacement": {
@@ -166,5 +167,5 @@ const byLocation: Record<string, EstimateCopy> = {
 };
 
 export function estimateCopy(city: string, service: string): EstimateCopy | undefined {
-  return byLocation[city + "/" + service];
+  return priorityEstimateCopy(city, service) ?? byLocation[city + "/" + service];
 }

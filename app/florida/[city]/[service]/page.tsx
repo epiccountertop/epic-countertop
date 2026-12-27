@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { areas, areaServices } from "../../../../lib/areas";
 import { stones } from "../../../../lib/catalog";
-import { meta, jsonLd } from "../../../../lib/seo";
+import { meta, jsonLd, siteUrl } from "../../../../lib/seo";
 import { Editorial, EstimateLink, Faq } from "../../../../components/editorial";
 import Estimate from "../../../estimate";
 import { seoInventory } from "../../../../lib/seo-engine";
@@ -91,8 +91,8 @@ export default async function Page({ params }: Params) {
       </p>
       <Showroom local />
       <Faq
-        items={
-          stone
+        items={[
+          ...(stone
             ? [
                 { q: stone.faq, a: stone.answer },
                 {
@@ -112,8 +112,9 @@ export default async function Page({ params }: Params) {
                     a.zip +
                     " is one ZIP served here. We check the project location during the estimate.",
                 },
-              ]
-        }
+              ]),
+          ...(copy?.question && copy.answer ? [{ q: copy.question, a: copy.answer }] : []),
+        ]}
       />
       <p className="links">
         {stone ? (
@@ -148,6 +149,7 @@ export default async function Page({ params }: Params) {
         "@context": "https://schema.org",
         "@type": "Service",
         name: title,
+        ...(copy?.question ? { description: copy.description, url: siteUrl() + path } : {}),
         serviceType: stone
           ? stone.name + " countertop installation"
           : "Countertop templating, fabrication, and installation",
