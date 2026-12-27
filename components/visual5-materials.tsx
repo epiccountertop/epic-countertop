@@ -25,7 +25,7 @@ export function StoneDetailGallery(){
    <h2 id="stone-details">The details make the difference.</h2>
    <p>Explore finishes, patterns and edge ideas, from a simple eased edge to a waterfall island.</p>
    <div className="epic-v5-details-grid">{details.map(d=><figure key={d.image}><img src={"/images/v5-"+d.image+".webp"} width={d.w} height={d.h} loading="lazy" alt={d.alt}/><figcaption><h3>{d.title}</h3><p>{d.body}</p></figcaption></figure>)}</div>
-   <p className="micro">Design examples · Created with Grok. Actual slab appearance varies.</p>
+   <p className="micro">Design examples. Actual slab appearance varies.</p>
    <div className="epic-v5-edges"><h3>Choose an edge profile</h3><div><span><strong>Eased</strong> Clean, subtle corner.</span><span><strong>Beveled</strong> Angled edge detail.</span><span><strong>Bullnose</strong> Rounded profile.</span><span><strong>Waterfall</strong> Stone extends down the island end.</span></div></div>
    <Link className="cta" href="/free-estimate">Plan My Countertop <Arrow /></Link>
  </section>;
