@@ -1,4 +1,5 @@
-import { batchThreeCities, commercialCities, cityPhoto, priorityCity } from "../../../../components/city-landing";
+import { batchFourCities, batchThreeCities, commercialCities, cityPhoto, priorityCity } from "../../../../components/city-landing";
+import { batchFourDescriptions } from "../../../../lib/local-batch-four";
 import { batchThreeDescriptions } from "../../../../lib/local-batch-three";
 import { batchTwoDescriptions } from "../../../../lib/local-batch-two";
 import { estimateCopy } from "../../../../lib/local-estimates";
@@ -51,13 +52,13 @@ export async function generateMetadata({ params }: Params) {
   const copy = estimateCopy(p.city, p.service);
   function localMeta(title: string, description: string, path: string, published = true) {
     const commercial = published && commercialCities.has(p.city);
-    const batchThree = published && batchThreeCities.has(p.city);
+    const needsConciseCta = published && (batchThreeCities.has(p.city) || batchFourCities.has(p.city));
     const headline = copy?.title ?? (commercial ? title + " | Free Estimate" : title);
     const localKey = p.city + "/" + p.service;
-    const specific = copy?.description ?? (commercial ? (batchThreeDescriptions[localKey] ?? batchTwoDescriptions[localKey] ?? description) : description);
+    const specific = copy?.description ?? (commercial ? (batchFourDescriptions[localKey] ?? batchThreeDescriptions[localKey] ?? batchTwoDescriptions[localKey] ?? description) : description);
     // Keep distinct local guidance; add a concise call to action when space permits.
     const clean = specific.trimEnd();
-    const summary = batchThree && !copy && !/estimate|quote/i.test(clean) && clean.length <= 144 ? clean + (/[.!?]$/.test(clean) ? "" : ".") + " Request a free estimate." : specific;
+    const summary = needsConciseCta && !copy && !/estimate|quote/i.test(clean) && clean.length <= 144 ? clean + (/[.!?]$/.test(clean) ? "" : ".") + " Request a free estimate." : specific;
     const tags = meta(headline, summary, path);
     const result = headline.includes(" | ") ? { ...tags, title: { absolute: headline } } : tags;
     return commercial ? { ...result, openGraph: { ...result.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"] } } : result;

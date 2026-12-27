@@ -7,7 +7,8 @@ import { releasedPaths } from "../lib/seo-release";
 
 export const batchTwoCities = new Set(["lake-nona","winter-park","celebration","ocoee","lake-mary","altamonte-springs","maitland","sanford"]);
 export const batchThreeCities = new Set(["apopka","groveland","minneola","st-cloud","oviedo","winter-springs","casselberry","longwood","mount-dora","eustis","tavares","leesburg","lakeland","deltona"]);
-export const commercialCities = new Set([...batchTwoCities,...batchThreeCities]);
+export const batchFourCities = new Set(["tampa","jacksonville","miami","fort-lauderdale","west-palm-beach","sarasota","naples","fort-myers","melbourne","cocoa","cocoa-beach","titusville","daytona-beach","port-orange","new-smyrna-beach","ocala","clearwater","largo","palm-harbor","tarpon-springs","safety-harbor","bradenton"]);
+export const commercialCities = new Set([...batchTwoCities,...batchThreeCities,...batchFourCities]);
 export const priorityCities = new Set(["orlando","winter-garden","windermere","kissimmee","clermont","davenport",...commercialCities]);
 // Same eligibility as the sitemap, including the two legacy pages in catalog cities.
 const publishedLocalPaths = new Set([...releasedPaths(),...areas.flatMap(a=>areaServices(a).map(s=>"/florida/"+a.slug+"/"+s))]);
@@ -46,7 +47,7 @@ export function CityLanding({title,path,intro,items,children}:{title:string;path
         <figure className="city-hero-media"><img src={"/images/"+p.image+".webp"} alt={p.alt} width={p.w} height={p.h} fetchPriority="high" /><figcaption>Design inspiration</figcaption></figure>
       </section>
       <div className="epic-service-strip"><span>Measurement</span><span>Fabrication</span><span>Installation</span></div>
-      {links.length>0 && <nav className="city-project-nav" aria-label="Explore local countertop services">{links.map(([slug,label])=><Link key={slug} href={"/florida/"+city+"/"+slug}>{label} <Arrow /></Link>)}</nav>}
+      <nav className="city-project-nav" aria-label="Explore countertop services">{links.length>0 ? links.map(([slug,label])=><Link key={slug} href={"/florida/"+city+"/"+slug}>{label} <Arrow /></Link>) : <><Link href="/services/outdoor-kitchens">Outdoor kitchens and BBQ <Arrow /></Link><Link href="/services">Explore materials and services <Arrow /></Link><Link href="/service-areas">Service areas <Arrow /></Link></>}</nav>
       <article className="editorial">{children}</article>
     </main>
     <Footer />
