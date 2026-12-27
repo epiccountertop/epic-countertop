@@ -1,4 +1,5 @@
-import { priorityCity } from "../../../../components/city-landing";
+import { batchTwoCities, cityPhoto, priorityCity } from "../../../../components/city-landing";
+import { batchTwoDescriptions } from "../../../../lib/local-batch-two";
 import { estimateCopy } from "../../../../lib/local-estimates";
 import { guideImage } from "../../../../lib/guide-image";
 import { pilotContent } from "../../../../lib/seo-pilot";
@@ -47,17 +48,20 @@ export async function generateMetadata({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
   const copy = estimateCopy(p.city, p.service);
-  function localMeta(title: string, description: string, path: string) {
-    const tags = meta(copy?.title ?? title, copy?.description ?? description, path);
-    // A commercial headline already has its own suffix.
-    return copy?.title.includes(" | ") ? { ...tags, title: { absolute: copy.title } } : tags;
+  function localMeta(title: string, description: string, path: string, published = true) {
+    const batchTwo = published && batchTwoCities.has(p.city);
+    const headline = copy?.title ?? (batchTwo ? title + " | Free Estimate" : title);
+    const summary = copy?.description ?? (batchTwo ? (batchTwoDescriptions[p.city + "/" + p.service] ?? description) : description);
+    const tags = meta(headline, summary, path);
+    const result = headline.includes(" | ") ? { ...tags, title: { absolute: headline } } : tags;
+    return batchTwo ? { ...result, openGraph: { ...result.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"] } } : result;
   }
   if (candidate) {
     const pilot = pilotContent[p.city + "/" + p.service];
-    const tags = localMeta(pilot.title, draftDescription(candidate), candidate.path);
+    const tags = localMeta(pilot.title, draftDescription(candidate), candidate.path, isReleased(candidate));
     return {
       ...tags,
-      openGraph: { ...tags.openGraph, images: ["/images/" + guideImage(candidate.service) + ".webp"] },
+      openGraph: { ...tags.openGraph, images: ["/images/" + (batchTwoCities.has(p.city) && isReleased(candidate) ? cityPhoto(candidate.service).image : guideImage(candidate.service)) + ".webp"] },
       robots: { index: isReleased(candidate), follow: true },
     };
   }
