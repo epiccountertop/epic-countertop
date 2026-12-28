@@ -36,6 +36,32 @@ export function relatedGuides(page: SeoCandidate) {
     .slice(0, 3);
 }
 
+const featuredGuides: Record<string, { path: string; title: string; text: string; label: string }> = {
+  "kitchen-countertops": {
+    path: "/florida/orlando/kitchen-countertops",
+    title: "What does the island add to your estimate?",
+    text: "Ask for two versions of the same kitchen layout, one with a standard island edge and one with a waterfall end. Keep the stone, sink and perimeter counters the same. That makes it easier to see what the extra panel and fabrication add to the total.",
+    label: "Compare kitchen countertop estimates in Orlando",
+  },
+  "services": {
+    path: "/florida/kissimmee/countertop-replacement",
+    title: "Can the backsplash stay when the countertop goes?",
+    text: "Look at the bottom row of tile behind the sink and where it meets the counter at each end. If the new surface sits lower, a strip of unfinished wall may show. Ask who will take care of that transition before you agree to removal.",
+    label: "Plan a countertop replacement in Kissimmee",
+  },
+  "quartz-countertops": {
+    path: "/florida/winter-garden/quartz-kitchen-countertops",
+    title: "Where will the quartz pattern fall around your sink?",
+    text: "Ask to see the sink opening marked on a photo of the full slab. A vein you liked in the sample might fall inside the cutout. Compare another layout before approving the cuts, especially if the sink faces the main seating area.",
+    label: "Explore quartz kitchen countertops in Winter Garden",
+  },
+};
+
+export function featuredGuide(section: string) {
+  const guide = featuredGuides[section];
+  return guide && published.some(page => page.path === guide.path) ? guide : undefined;
+}
+
 // Offer project-specific reading from the service pages, only for live guides.
 const topics: Record<string, [string, string, string[]][]> = {
   "outdoor-kitchens": [
