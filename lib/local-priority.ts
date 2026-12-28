@@ -210,10 +210,10 @@ const priorityCopy: Record<string, PriorityCopy> = {
     "tip": "Measure the old counter depth and note any appliances that overlap the front edge. Photograph the sink mount and backsplash line to identify possible transition work.",
     "question": "Can I replace laminate with a stone countertop?",
     "answer": "Often, if the cabinets and supports are suitable. Discuss the stone thickness, overhang, sink and cabinet condition before finalizing the scope."
-  }
+  },
   "lake-mary/outdoor-kitchen-countertops": {
     "title": "Outdoor Kitchen Countertops in Lake Mary, FL | Free Estimate",
-    "description": "Plan custom stone countertops for your Lake Mary outdoor kitchen, lanai or BBQ island. Compare weather exposure, grill cutouts and installation. Free estimate.",
+    "description": "Plan stone countertops for your Lake Mary outdoor kitchen, lanai or BBQ island. Compare weather exposure and grill cutouts. Get a free estimate.",
     "tip": "Planning a covered lanai or outdoor kitchen in Lake Mary? Mark the sections exposed to direct sun, wind-driven rain and grill heat. Keep food prep, guest seating and hot serving dishes separate when deciding the island layout and slab selection.",
     "question": "Which countertop material should I consider for an outdoor kitchen in Lake Mary?",
     "answer": "Consider natural stones such as suitable granite or quartzite, then verify the exact slab, finish and care guidance with the supplier. Not every engineered stone or finish is suitable for outdoor exposure. Share your project ZIP, layout and grill specifications if known."
