@@ -5,6 +5,7 @@ import { batchTwoDescriptions } from "../../../../lib/local-batch-two";
 import { estimateCopy } from "../../../../lib/local-estimates";
 import { guideImage } from "../../../../lib/guide-image";
 import { pilotContent } from "../../../../lib/seo-pilot";
+import { cityHub, CityHub } from "../../../../components/priority-city-hub";
 import Showroom from "../../../../components/showroom";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,13 +43,20 @@ function draft(city: string, service: string) {
   return seoInventory().find(p => p.city === city && p.service === service && p.status === "draft");
 }
 export function generateStaticParams() {
-  return areas.flatMap((a) =>
+  return [...areas.flatMap((a) =>
     areaServices(a).map((service) => ({ city: a.slug, service })),
-  );
+  ), ...["maitland","lake-mary"].filter(city => releasedPaths().includes("/florida/"+city+"/countertops")).map(city => ({ city, service: "countertops" }))];
 }
 export async function generateMetadata({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
+  const hub = cityHub(p.city, p.service);
+  if (hub && (!candidate || isReleased(candidate))) {
+    const path = "/florida/" + p.city + "/countertops";
+    const headline = "Countertops in " + hub.name + ", FL | Free Estimate | EPIC";
+    const tags = meta(headline, hub.description, path);
+    return {...tags, title: {absolute: headline}, openGraph: {...tags.openGraph, images: ["/images/" + cityPhoto(p.service).image + ".webp"]}, robots: {index:true, follow:true}};
+  }
   const copy = estimateCopy(p.city, p.service);
   function localMeta(title: string, description: string, path: string, published = true) {
     const commercial = published && commercialCities.has(p.city);
@@ -78,6 +86,8 @@ export async function generateMetadata({ params }: Params) {
 export default async function Page({ params }: Params) {
   const p = await params;
   const candidate = draft(p.city, p.service);
+  const hub = cityHub(p.city, p.service);
+  if (hub && (!candidate || isReleased(candidate))) return <CityHub city={p.city} hub={hub} />;
   if (candidate) return <DraftSeoPage candidate={candidate} />;
   const { a, stone, path, title } = get(p.city, p.service);
   const copy = estimateCopy(p.city, p.service);
