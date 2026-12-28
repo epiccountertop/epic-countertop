@@ -171,17 +171,17 @@ const priorityCopy: Record<string, PriorityCopy> = {
   },
   "windermere/countertops": {
     "title": "Custom Countertops in Windermere, FL | Free Estimate",
-    "description": "Explore custom quartz and natural stone countertops in Windermere, Florida. Request a free estimate for your kitchen, bath or island.",
-    "tip": "When planning a statement island, identify the main sightline from the living room and whether counters will include waterfall sides. Compare the stone orientation from that view.",
-    "question": "Can I compare two material options in one quote request?",
-    "answer": "Yes. Tell us which materials you are considering and use the same project dimensions and edge details to make the options easier to compare."
+    "description": "Compare quartz, granite, marble and quartzite countertops in Windermere, FL. Get a free estimate for your kitchen, bath or outdoor project.",
+    "tip": "Start with the rooms you want to upgrade: kitchen, bathroom or outdoor entertaining area. For an open-plan kitchen, compare island edges and slab direction from the main living area; for an outdoor counter, confirm the exact material is suitable for sun and rain.",
+    "question": "What determines the cost of custom countertops in Windermere?",
+    "answer": "Compare material, usable slab area, dimensions, edge profiles, sink and appliance cutouts, fabrication and installation. Note whether old counters need removal or whether cabinet or plumbing work is separate. You can start with approximate dimensions and your ZIP code."
   },
   "maitland/countertop-replacement": {
     "title": "Countertop Replacement in Maitland, FL | Free Estimate",
-    "description": "Replace existing countertops in Maitland. Review removal, sink cutouts, backsplash transitions and installation scope with a free quote.",
-    "tip": "For a like-for-like quote, list the sink, tile and cabinets you want to keep. Ask for removal and disposal as separate items to compare keeping or replacing the backsplash.",
-    "question": "Can I reuse my sink when replacing a countertop?",
-    "answer": "Possibly. The sink condition, mounting method and cutout compatibility must be reviewed before the new stone is fabricated."
+    "description": "Replace kitchen or bathroom countertops in Maitland, FL. Compare quartz, granite and natural stone, removal and custom installation. Get a free estimate.",
+    "tip": "Updating a kitchen or vanity without replacing the cabinets? Start with the cabinet condition, current countertop depth and the sink and backsplash you want to keep. Compare stone selection, removal, disposal and installation as separate items rather than comparing only a square-foot price.",
+    "question": "Can I replace my countertops without replacing the cabinets in Maitland?",
+    "answer": "Often, if the cabinets are stable, level and suitable for the new surface. Mention any existing damage, sink changes and backsplash transitions when requesting your estimate. Final support, fit and cutouts must be confirmed before fabrication."
   },
   "maitland/quartz-countertops": {
     "title": "Quartz Countertops in Maitland, FL | Free Estimate",
@@ -211,6 +211,27 @@ const priorityCopy: Record<string, PriorityCopy> = {
     "question": "Can I replace laminate with a stone countertop?",
     "answer": "Often, if the cabinets and supports are suitable. Discuss the stone thickness, overhang, sink and cabinet condition before finalizing the scope."
   }
+  "lake-mary/outdoor-kitchen-countertops": {
+    "title": "Outdoor Kitchen Countertops in Lake Mary, FL | Free Estimate",
+    "description": "Plan custom stone countertops for your Lake Mary outdoor kitchen, lanai or BBQ island. Compare weather exposure, grill cutouts and installation. Free estimate.",
+    "tip": "Planning a covered lanai or outdoor kitchen in Lake Mary? Mark the sections exposed to direct sun, wind-driven rain and grill heat. Keep food prep, guest seating and hot serving dishes separate when deciding the island layout and slab selection.",
+    "question": "Which countertop material should I consider for an outdoor kitchen in Lake Mary?",
+    "answer": "Consider natural stones such as suitable granite or quartzite, then verify the exact slab, finish and care guidance with the supplier. Not every engineered stone or finish is suitable for outdoor exposure. Share your project ZIP, layout and grill specifications if known."
+  },
+  "lake-mary/countertop-replacement": {
+    "title": "Countertop Replacement in Lake Mary, FL | Free Estimate",
+    "description": "Upgrade kitchen or bathroom countertops in Lake Mary, FL. Compare quartz, granite, marble and quartzite, removal and installation. Get a free estimate.",
+    "tip": "If you are replacing existing counters in Lake Mary, note where the old joints meet, what cabinets will stay and whether the new sink, cooktop or backsplash changes the footprint. Ask how removal, wall transitions and fabrication are included in your quote.",
+    "question": "How can I compare countertop replacement estimates in Lake Mary?",
+    "answer": "Use the same approximate dimensions, material and edge choices in each request. Check whether sink cutouts, backsplash, removal, disposal and installation are included. A final estimate depends on the selected slab and site conditions."
+  },
+  "lake-mary/granite-countertops": {
+    "title": "Granite Countertops in Lake Mary, FL | Free Estimate",
+    "description": "Compare natural granite countertops in Lake Mary, FL. Plan kitchen islands, sink openings, slab patterns and custom installation with a free estimate.",
+    "tip": "For a Lake Mary kitchen with a workstation sink, consider the ledge, faucet position and the natural granite pattern around the opening. If an island and perimeter use the same stone, review how the pieces will meet at seams.",
+    "question": "Can I choose the granite pattern before countertop fabrication?",
+    "answer": "Ask to review the actual slab intended for your project. Natural granite varies, so the cut layout, finished edges and sink openings may influence which parts of the stone are visible. Discuss sealing and routine care for that specific stone."
+  },
 };
 
 export function priorityEstimateCopy(city: string, service: string): PriorityCopy | undefined {
